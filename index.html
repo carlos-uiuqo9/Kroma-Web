@@ -119,14 +119,14 @@ const entrada=()=>{
  const cv=document.createElement('canvas'),x=cv.getContext('2d'),W=innerWidth,H=innerHeight,k=Math.min(devicePixelRatio||1,1.5);
  cv.id='escamas';cv.setAttribute('aria-hidden','true');cv.width=W*k;cv.height=H*k;document.body.append(cv);
  const lim=t=>Math.max(0,Math.min(1,t)),suave=t=>{t=lim(t);return t*t*t*(t*(6*t-15)+10)};
- const ROSA=[255,39,104],CELESTE=[0,238,255],OSCURO=[22,30,50];
+ const ROSA=[198,50,92],CELESTE=[40,164,182],OSCURO=[20,25,38],NEGRO=[24,24,27]; // tonos suaves del logo
  const hexa=(g,q)=>{g.beginPath();for(let i=0;i<6;i++){const o=Math.PI/3*i+Math.PI/6;g.lineTo(Math.cos(o)*q,Math.sin(o)*q)}g.closePath()};
  const juego=r=>{const D=Math.ceil(r*2.3),pinta=(c,l)=>{const m=document.createElement('canvas'),g=m.getContext('2d'),q=r*1.05,col='rgb('+c.map(v=>v*l|0)+')';m.width=m.height=Math.ceil(D*k);g.scale(k,k);g.translate(D/2,D/2);
    hexa(g,q);g.fillStyle=col;g.fill();g.save();g.clip();
    g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.moveTo(q,-q*.5);g.lineTo(q,q);g.lineTo(-q,q);g.lineTo(-q,q*.5);g.lineTo(0,0);g.closePath();g.fill();
-   hexa(g,q*.6);g.fillStyle=col;g.fill();g.beginPath();g.moveTo(-q*.52,-q*.3);g.lineTo(0,-q*.6);g.lineTo(q*.52,-q*.3);g.lineTo(0,0);g.closePath();g.fillStyle='rgba(255,255,255,.2)';g.fill();g.restore();
+   hexa(g,q*.6);g.fillStyle=col;g.fill();g.beginPath();g.moveTo(-q*.52,-q*.3);g.lineTo(0,-q*.6);g.lineTo(q*.52,-q*.3);g.lineTo(0,0);g.closePath();g.fillStyle='rgba(255,255,255,.13)';g.fill();g.restore();
    hexa(g,q);g.lineWidth=Math.min(1.6,r*.1);g.strokeStyle='rgba(0,0,0,.7)';g.stroke();return m};
-  return{D,T:[ROSA,CELESTE,OSCURO].map(c=>[1,.9,.78].map(l=>pinta(c,l)))}};
+  return{D,T:[ROSA,CELESTE,OSCURO,NEGRO].map(c=>[1,.9,.78].map(l=>pinta(c,l)))}};
  // Dibuja un hexágono: z = tamaño, v = avance del cambio de color
  const pon=(J,e,z,v)=>{if(z<.01)return;const{D,T}=J,g=v>0&&v<1?.55+.45*Math.abs(Math.cos(v*Math.PI)):1;
   x.setTransform(k,0,0,k,e.cx*k,e.cy*k);x.rotate((1-z)*.8);x.scale(z,z);if(g<1)x.drawImage(T[2][2],-D/2,-D/2,D,D);x.scale(1,g);x.drawImage(T[v<.5?e.ini:e.fin][e.l],-D/2,-D/2,D,D)};
@@ -138,8 +138,8 @@ const entrada=()=>{
  const L1=malla(r1,c.left,c.top,c.width,c.height,(cx,cy)=>{const n=P.findIndex(p=>x.isPointInPath(p,(cx-c.left)*esc-6,(cy-c.top)*esc-6,'evenodd'));if(n<0)return;
   return{cx,cy,fin:n,ini:n===2?2:1-n,d:Math.hypot(cx-c.left-c.width/2,cy-c.top-c.height/2)/(c.width/2)*.92+Math.random()*.08}});
  // Hexágonos que cubren la pantalla
- const r2=Math.max(15,Math.min(25,W/52)),J2=juego(r2),L2=malla(r2,0,0,W,H,(cx,cy)=>{const n=Math.random(),fin=n<.14?2:Math.random()<lim((cx/W-.5)*5+.5)?1:0;
-  return{cx,cy,fin,ini:n<.3?2:1-fin&1,d:Math.hypot(cx-W/2,cy-H/2)/Math.hypot(W/2,H/2)*.93+Math.random()*.07}});
+ const r2=Math.max(15,Math.min(25,W/52)),J2=juego(r2),L2=malla(r2,0,0,W,H,(cx,cy)=>{// aparecen en color y terminan negras
+  return{cx,cy,fin:3,ini:Math.random()<.42?2:Math.random()<lim((cx/W-.5)*5+.5)?1:0,d:Math.hypot(cx-W/2,cy-H/2)/Math.hypot(W/2,H/2)*.93+Math.random()*.07}});
  let t=0,antes=0;
  const cuadro=now=>{t+=antes?Math.min(now-antes,40):0;antes=now;const I=$('intro');
   if(!I&&t<LLENO||t>=FIN){cv.remove();I?.remove();return}
