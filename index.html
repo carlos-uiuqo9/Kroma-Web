@@ -48,9 +48,12 @@ footer{align-items:center;border-top:1px solid var(--line);padding:24px max(5vw,
 @media(max-width:480px){header{position:static}html{scroll-padding-top:12px}nav{gap:14px;font-size:15px}.logo{font-size:19px;gap:8px}.logo img{height:52px}ol{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Camaleón 3D de la portada; si el navegador no puede mostrarlo quedan los rombos */
-#camaleon{display:none;touch-action:pan-y;cursor:grab;border-radius:12px}#camaleon:active{cursor:grabbing}
+#libelula{position:fixed;left:0;top:0;z-index:6;pointer-events:none;will-change:transform}#camaleon{display:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y;cursor:grab;border-radius:12px}#camaleon:active{cursor:grabbing}
 .con3d{background-image:none;border:0;display:grid;grid-template-columns:minmax(0,50vw) minmax(0,1fr);align-items:center;padding-right:max(2vw,calc(50vw - 660px))}.con3d #camaleon{display:block;width:100%;height:clamp(340px,40vw,540px)}
-@media(max-width:860px){.con3d{grid-template-columns:minmax(0,1fr);padding:0}.con3d #camaleon{height:min(78vw,440px);margin-bottom:20px}}
+@media(max-width:860px) and (orientation:landscape){.con3d #camaleon{align-self:start;height:min(calc(100svh - 96px),44vw)}.con3d .say{padding-block:20px;gap:14px}}
+@media(max-width:860px) and (orientation:portrait){.con3d{grid-template-columns:minmax(0,1fr);padding:0}.con3d #camaleon{order:-1;height:clamp(230px,min(72vw,40svh),440px)}.con3d .say{padding:4px max(5vw,16px) 40px;gap:16px}}
+@media(max-width:480px){header{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}.logo img{height:44px!important}.logo{font-size:18px!important}nav{gap:clamp(10px,3.2vw,14px)!important;font-size:14px!important}#abrir{width:52px;height:52px}}
+@media(max-width:350px){.logo [data-brand]{display:none}}
 /* Entrada: el camaleón se forma con hexágonos, que luego cubren la pantalla y se retiran desde el centro (ver entrada() en el script) */
 #intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-content:center;justify-items:center;gap:22px;cursor:pointer;animation:quita .4s 12s both}
 #intro svg{width:min(400px,68vw);overflow:visible;opacity:0}
@@ -218,6 +221,7 @@ const camaleon=()=>{
  const CAZA=V.length/15,pm=(x,y,z,g,w)=>marca([MX+150*x,MY-150*y,150*z],g,w),CARNE=[1,.42,.58],ALA=[.8,.97,1];
  [[0,.045],[.86,.03],[.93,.075],[1,.05]].forEach(([w,q],i,T)=>{const c=(w,q)=>[[q,0],[0,q],[-q,0],[0,-q]].map(([y,z])=>pm(0,y,z,8,w));if(i<3){const A=c(w,q),B=c(...T[i+1]);A.forEach((_,j)=>cara(A[j],B[j],B[(j+1)%4],A[(j+1)%4],CARNE))}else cara(...c(w,q),CARNE)});
  const gema=(x0,x1,xm,q,k)=>{const M=[0,1,2,3,4,5].map(i=>pm(xm,q*Math.cos(i*Math.PI/3),q*Math.sin(i*Math.PI/3),9,0));M.forEach((p,i)=>{tri(pm(x0,0,0,9,0),p,M[(i+1)%6],k);tri(pm(x1,0,0,9,0),p,M[(i+1)%6],k)})};
+ const INSECTO=V.length/15;
  gema(.58,.36,.47,.12,ROSA);gema(.42,.0,.24,.14,CELESTE);gema(.1,-.7,.0,.08,CELESTE);gema(-.58,-.82,-.7,.07,ROSA);
  [1,-1].forEach(s=>[[.3,.1,.8],[.12,-.14,.68]].forEach(([x,d,l])=>{const a=pm(x,.08,.04*s,9,0),b=pm(x+d*.5+.1,.08,l*.6*s,9,l*.6),c=pm(x+d,.08,l*s,9,l),e=pm(x+d*.5-.1,.08,l*.6*s,9,l*.6);cara(a,b,c,e,ALA)}));
  // Letras Z que suben mientras duerme
@@ -261,26 +265,67 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
   const dx=tx-x,dy=ty-y,dz=tz-z,my=dy*ci+dz*si,mz=dz*ci-dy*si,vx=dx*c-mz*n,vz=(mz*c+dx*n)*s,l=Math.hypot(vx,my)||1,a=TOPE*Math.tanh(Math.atan2(l,vz)/TOPE);
   return[-s*my/l*a,s*vx/l*a]};
  const enMundo=([a,b,e])=>{const c=Math.cos(giro),n=Math.sin(giro),ci=Math.cos(inc),si=Math.sin(inc),z=e*c-a*n;return[a*c+e*n,b*ci-z*si,z*ci+b*si]};
- // La caza: llega la libélula, el camaleón la mira, abre la boca, lanza la lengua y se la come
- const HAMBRE=[14,24]; // segundos entre una libélula y otra (mínimo y máximo)
- const BASE=[-1.03,.075,0],FRENTE=[-1.98,-.02,0];
- let espera=5,caza=-1,huye=-1,lejos=0,boca=0,tam=0,bicho=[-4,2,0],punta=[...BASE];
+ // La libélula vuela por toda la pantalla (dibujada aparte, en #libelula). Cuando pasa cerca del camaleón,
+ // él se acomoda, abre la boca, lanza la lengua y se la come.
+ const HAMBRE=[9,16];  // segundos entre una libélula y otra (mínimo y máximo)
+ const PASEO=[6,11];   // segundos que pasea antes de acercarse al camaleón
+ const CERCA=190;      // a cuántos píxeles de su boca empieza la caza
+ const BASE=[-1.03,.075,0],FRENTE=[-1.98,-.02,0],azar=(a,b)=>a+Math.random()*(b-a);
+ let espera=2,caza=-1,lejos=0,boca=0,tam=0,bicho=[-4,2,0],punta=[...BASE],vaiven=[0,0];
+ const lib=document.createElement('canvas'),lx=lib.getContext('2d');lib.id='libelula';lib.setAttribute('aria-hidden','true');lib.hidden=true;document.body.append(lib);
+ const ins={modo:0,x:0,y:0,vx:0,vy:0,ang:0,mx:0,my:0,t:0,fin:0,s:.33}; // modo 0 no está, 1 pasea, 2 se acerca, 3 la dibuja el camaleón
  const mezcla=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),va=(a,b)=>{const t=Math.max(0,Math.min(1,(caza-a)/(b-a)));return t*t*(3-2*t)};
- const cazar=(d,libre)=>{
-  if(caza<0){if(libre&&(espera-=d)<=0){caza=0;huye=-1}else{lejos+=(.55*sueno-lejos)*Math.min(1,d*2.5);boca+=(0-boca)*Math.min(1,d*10);return}}
-  caza+=d;lejos+=((caza<5.2&&huye<0?1:0)-lejos)*Math.min(1,d*2.5);
-  if(!libre&&huye<0&&caza<3.5)huye=0; // si lo molestan, la libélula se escapa
-  if(huye>=0){huye+=d;bicho=mezcla(bicho,[-3.6,2.2,.6],Math.min(1,d*2.2));punta=[...BASE];boca+=(0-boca)*Math.min(1,d*10);if(huye>1.4){caza=-1;tam=0;espera=6}return}
-  const q=va(0,2.5),n=1-va(3.3,3.5),vuela=[FRENTE[0]-1.3*(1-q)+n*(.07*Math.sin(reloj*3.1)+.25*(1-q)*Math.sin(reloj*4)),FRENTE[1]+1.5*(1-q)*(1-q)+.12*n+n*.06*Math.sin(reloj*4.3),FRENTE[2]+.5*(1-q)+n*.1*Math.sin(reloj*2.3)];
+ // De la figura 3D a la pantalla
+ const enPantalla=(p,R)=>{const w=enMundo([p[0]+vaiven[0],p[1]+vaiven[1],p[2]]),f=Math.min(4.35*R.width/R.height,6.1)*(1-.19*lejos),e=7-w[2];
+  return[R.left+R.width/2*(1+(w[0]+.5*lejos)*f*R.height/R.width/e),R.top+R.height/2*(1-w[1]*f/e),f/e*R.height/2]};
+ const sueltaA=(x,y)=>{ins.x=x;ins.y=y;ins.modo=1;ins.t=0;ins.fin=azar(...PASEO);rumbo()};
+ const rumbo=()=>{ins.mx=azar(.08,.92)*innerWidth;ins.my=azar(.14,.86)*innerHeight};
+ const pintaInsecto=S=>{const k=Math.min(devicePixelRatio||1,2),L=Math.ceil(S*2.3);if(lib.width!==(L*k|0)){lib.width=lib.height=L*k;lib.style.width=lib.style.height=L+'px'}
+  lx.setTransform(k,0,0,k,0,0);lx.clearRect(0,0,L,L);const c=Math.cos(ins.ang),n=Math.sin(ins.ang),ci=Math.cos(.16),si=Math.sin(.16),al=.35+.75*Math.sin(reloj*38),T=[];
+  for(let i=INSECTO*15;i<ZETAS*15;i+=45){const P=[0,15,30].map(o=>{let x=V[i+o],y=V[i+o+1]+V[i+o+14]*al,z=V[i+o+2];[y,z]=[.8*y-.6*z,.6*y+.8*z];[x,z]=[x*c-z*n,x*n+z*c];return[x,y*ci-z*si,z*ci+y*si]}),a=P[1].map((v,q)=>v-P[0][q]),b=P[2].map((v,q)=>v-P[0][q]);
+   let N=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];const l=(Math.hypot(...N)||1)*(N[2]<0?-1:1);N=N.map(v=>v/l);
+   const luz=.58+.52*Math.max(0,(-.45*N[0]+.75*N[1]+.65*N[2])/1.09)+.12*Math.max(0,.98*N[0]+.16*N[1]+.11*N[2]);T.push([P[0][2]+P[1][2]+P[2][2],P,[6,7,8].map(q=>Math.min(255,V[i+q]*luz*255|0))])}
+  T.sort((a,b)=>a[0]-b[0]);lx.lineWidth=.6;lx.lineJoin='round';
+  for(const[,P,q]of T){lx.beginPath();P.forEach(([x,y])=>lx.lineTo(L/2+x*S,L/2-y*S));lx.closePath();lx.fillStyle=lx.strokeStyle='rgb('+q+')';lx.fill();lx.stroke()}
+  lib.style.transform='translate('+(ins.x-L/2)+'px,'+(ins.y-L/2)+'px) rotate('+Math.max(-.35,Math.min(.35,ins.vy/700*(Math.cos(ins.ang)<0?-1:1)))+'rad)'};
+ const cazar=(d,libre,R,dormido)=>{
+  const quietud=()=>{lejos+=(.55*sueno-lejos)*Math.min(1,d*2.5);boca+=(0-boca)*Math.min(1,d*10);tam=0;punta=[...BASE]};
+  if(ins.modo===0&&caza<0){quietud();if(!dormido&&(espera-=d)<=0){const l=Math.random()<.5;sueltaA(l?-90:innerWidth+90,azar(.15,.7)*innerHeight);ins.vx=l?200:-200;ins.vy=0;ins.ang=l?-.27:Math.PI+.27}return}
+  // Lugar frente a la boca donde la libélula se queda flotando
+  const n=1-va(3.3,3.5),flota=[FRENTE[0]+n*.07*Math.sin(reloj*3.1),FRENTE[1]+n*(.1+.06*Math.sin(reloj*4.3)),n*.1*Math.sin(reloj*2.3)];
+  if(ins.modo===1||ins.modo===2){
+   const[hx,hy,px]=enPantalla(flota,R),dist=Math.hypot(hx-ins.x,hy-ins.y),visible=hx>20&&hx<innerWidth-20&&hy>70&&hy<innerHeight-30&&R.bottom<innerHeight+R.height*.45;
+   ins.t+=d;let mx=ins.mx,my=ins.my,tope=300;
+   if(ins.modo===1){quietud();
+    const seVa=dormido||(ins.t>22&&!visible);
+    if(seVa){mx=ins.x<innerWidth/2?-200:innerWidth+200;my=ins.y-60;if(ins.x<-110||ins.x>innerWidth+110){ins.modo=0;lib.hidden=true;espera=azar(...HAMBRE);return}}
+    else if(visible&&libre&&ins.t>ins.fin){mx=hx;my=hy}
+    else if(Math.hypot(mx-ins.x,my-ins.y)<50)rumbo();
+    if(!seVa&&visible&&libre&&ins.t>2.5&&dist<Math.min(CERCA,innerWidth*.26)){ins.modo=2;caza=0}
+   }else{ // el camaleón ya la vio
+    if(!libre||!visible){caza=-1;sueltaA(ins.x,ins.y);ins.vx=(ins.x<innerWidth/2?1:-1)*420;ins.vy=-260;return}
+    lejos+=(1-lejos)*Math.min(1,d*2.8);mx=hx;my=hy;
+    if(dist<7&&lejos>.97&&ins.s>.46){ins.modo=3;lib.hidden=true;caza=2.7}
+   }
+   if(ins.modo<3){const D=Math.hypot(mx-ins.x,my-ins.y)||1,v=Math.min(tope,D*2.6),a=Math.min(1,d*(ins.modo===2?7:2.4));
+    ins.vx+=((mx-ins.x)/D*v-ins.vx)*a;ins.vy+=((my-ins.y)/D*v-ins.vy)*a;
+    const o=ins.modo===1?1:Math.min(1,dist/150);ins.x+=(ins.vx+o*50*Math.cos(reloj*2.7))*d;ins.y+=(ins.vy+o*90*Math.sin(reloj*3.9))*d;
+    const der=ins.modo===2&&dist<120||ins.vx>0,meta=der?(ins.modo===2?.45+.25*Math.sin(reloj*1.7)-giro%(Math.PI*2):-.27):Math.PI+.27;ins.ang+=(((meta-ins.ang)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,d*7);
+    lib.hidden=false;ins.s+=((ins.modo===2?.47:.33)-ins.s)*Math.min(1,d*3);pintaInsecto(px*ins.s);return}
+  }
+  // Ya está frente a la boca: la lengua, la mordida y a masticar
+  if(ins.modo===3&&!libre&&caza<3.5){const[x,y]=enPantalla(bicho,R);caza=-1;sueltaA(x,y);ins.vx=-420;ins.vy=-260;return}
+  caza+=d;lejos+=((caza<5.2?1:0)-lejos)*Math.min(1,d*2.5);
   const sale=va(3.55,3.68),vuelve=va(3.8,4.15);
-  punta=mezcla(mezcla(BASE,vuela,sale),BASE,vuelve);bicho=vuelve>0?[...punta]:vuela;tam=vuelve>=1?0:.47*(1-.9*vuelve*vuelve);
+  punta=mezcla(mezcla(BASE,flota,sale),BASE,vuelve);bicho=vuelve>0?[...punta]:flota;tam=vuelve>=1?0:.47*(1-.9*vuelve*vuelve);
   boca=caza<4.35?.5*va(3.1,3.45)*(1-va(4.12,4.3)):caza<5.8?.13*Math.abs(Math.sin((caza-4.35)*6.5)):0;
-  if(caza>6){caza=-1;espera=HAMBRE[0]+Math.random()*(HAMBRE[1]-HAMBRE[0])}};
+  if(vuelve>=1)ins.modo=0;
+  if(caza>6){caza=-1;espera=azar(...HAMBRE)}};
  const matriz=([x,y])=>{const a=Math.hypot(x,y);if(a<1e-4)return[1,0,0,0,1,0,0,0,1];x/=a;y/=a;const c=Math.cos(a),s=Math.sin(a),t=1-c;return[c+x*x*t,x*y*t,-y*s,x*y*t,c+y*y*t,x*s,y*s,-x*s,c]};
  const pinta=()=>{const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(!w)return;if(cv.width!==(w*k|0)||cv.height!==(h*k|0)){cv.width=w*k;cv.height=h*k}
   gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const f=Math.min(4.35*w/h,6.1)*(1-.19*lejos);uo.forEach((u,i)=>gl.uniformMatrix3fv(u,false,matriz(mira[i])));gl.uniform4f(ur,Math.cos(giro),Math.sin(giro),Math.cos(inc),Math.sin(inc));gl.uniform3f(ue,f*h/w,f,mareo*.1*Math.sin(reloj*4.2));
   const vivo=quieto?0:1,sube=[0,Math.PI,Math.PI,0].flatMap(q=>[-andar*.17*Math.sin(paso+q),andar*.15*Math.max(0,Math.cos(paso+q)),0]);
-  gl.uniform3fv(uL,sube);gl.uniform3f(um,vivo*(1-sueno)*.035*Math.sin(reloj*1.4),vivo*((1-sueno)*.012*Math.sin(reloj*2.1)+andar*.018*Math.sin(paso*2))+sueno*(.022*Math.sin(reloj*1.5)-.15),mareo*.05*Math.sin(reloj*3.1));
+  gl.uniform3fv(uL,sube);vaiven=[vivo*(1-sueno)*.035*Math.sin(reloj*1.4),vivo*((1-sueno)*.012*Math.sin(reloj*2.1)+andar*.018*Math.sin(paso*2))+sueno*(.022*Math.sin(reloj*1.5)-.15)];gl.uniform3f(um,...vaiven,mareo*.05*Math.sin(reloj*3.1));
   gl.uniform4f(uT,cierra,vivo*((1-.85*sueno)*.42*Math.sin(reloj*1.5)+mareo*.3*Math.sin(reloj*6)),vivo*(1-sueno)*.3*Math.sin(reloj*.9)-sueno*.45,rueda);gl.uniform2f(uH,nada,9*k);
   gl.uniform4f(uQ,...bicho,tam);gl.uniform4f(uK,.45+.25*Math.sin(reloj*1.7),Math.sin(reloj*38),boca,.5*lejos);gl.uniform3f(uZ,...punta);
   gl.drawArrays(gl.TRIANGLES,0,FIGURA);if(mareo>.02)gl.drawArrays(gl.TRIANGLES,FIGURA,CAZA-FIGURA);
@@ -289,9 +334,9 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
  const cuadro=t=>{pide=0;const d=antes?Math.min(t-antes,50)/1000:0;antes=t;
   const fuera=!$('intro')&&!$('escamas'),R=cv.getBoundingClientRect(),dormido=!quieto&&fuera&&caza<0&&mareo===0&&t-oculto>INVISIBLE+1500&&t-actividad>SUENO*1000,mareado=mareo>0&&t<finMareo,escondido=t-oculto<INVISIBLE,atento=raton&&fuera&&!mareado&&!escondido&&t-visto<ATENTO,f=Math.min(4.35*R.width/R.height,6.1);
   const antesG=giro;reloj+=d;
-  if(!quieto)cazar(d,!dormido&&fuera&&!mano&&!mareado&&!escondido&&nada<.05&&t-suelto>1200&&t-cerrado>900);
-  if(!fuera)actividad=t;sueno+=((dormido?1:0)-sueno)*(1-Math.exp(-d*(dormido?1.3:5)));if(!dormido&&sueno<.01)sueno=0;if(dormido)espera=Math.max(espera,4);
-  const caza1=caza>=0&&huye<0;
+  if(!quieto)cazar(d,!dormido&&fuera&&!mano&&!mareado&&!escondido&&nada<.05&&t-suelto>1200&&t-cerrado>900,R,dormido);
+  if(!fuera)actividad=t;sueno+=((dormido?1:0)-sueno)*(1-Math.exp(-d*(dormido?1.3:5)));if(!dormido&&sueno<.01)sueno=0;
+  const caza1=caza>=0;
   if(!mano&&!quieto&&fuera&&nada<.05){inc+=(.16-inc)*Math.min(1,d*1.5);
    if(caza1||dormido){const v=Math.PI*2,dif=((.72-giro)%v+v*1.5)%v-Math.PI;giro+=dif*(1-Math.exp(-d*(dormido?1.4:2.6)));vel=0}
    else if(mareado){ // tambalea de cara a la persona
@@ -310,14 +355,17 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
   const cerrar=apretado||dormido||t-cerrado<650||(parpadeo<0&&!quieto&&!mareado&&!(caza1&&caza<4.2))||(caza1&&caza>4.5&&caza<5.7);cierra+=((cerrar?1:0)-cierra)*(1-Math.exp(-d*(dormido?2.5:24)));
   // Invisible
   nada+=((escondido?1:-1)*d/1.1);nada=Math.max(0,Math.min(1,nada));
-  mira.forEach((m,i)=>{const q=mareo>.1?[.62*mareo*Math.cos(reloj*7+i*2),.62*mareo*Math.sin(reloj*7+i*2)]:caza1&&caza<4.1?apunta(i?-1:1,enMundo(bicho)):atento?apunta(i?-1:1,[(raton[0]-R.left-R.width/2)/(R.width/2)*4.6/(f*R.height/R.width)-.5*lejos,-(raton[1]-R.top-R.height/2)/(R.height/2)*4.6/f,2.4]):[0,0],k=quieto?1:1-Math.exp(-d*9);m[0]+=(q[0]-m[0])*k;m[1]+=(q[1]-m[1])*k});
-  pinta();if(ve&&(!quieto||nada>0||escondido||apretado||cierra>.01||t-cerrado<700))sigue();else antes=0};
+  const desde=(x,y)=>[(x-R.left-R.width/2)/(R.width/2)*4.6/(f*R.height/R.width)-.5*lejos,-(y-R.top-R.height/2)/(R.height/2)*4.6/f,2.4];
+  mira.forEach((m,i)=>{const q=mareo>.1?[.62*mareo*Math.cos(reloj*7+i*2),.62*mareo*Math.sin(reloj*7+i*2)]:ins.modo===3&&caza<4.1?apunta(i?-1:1,enMundo(bicho)):ins.modo===2||ins.modo===1&&!atento&&!dormido?apunta(i?-1:1,desde(ins.x,ins.y)):atento?apunta(i?-1:1,desde(...raton)):[0,0],k=quieto?1:1-Math.exp(-d*9);m[0]+=(q[0]-m[0])*k;m[1]+=(q[1]-m[1])*k});
+  if(ve)pinta();if(!quieto||ve&&(nada>0||escondido||apretado||cierra>.01||t-cerrado<700))sigue();else antes=0};
  const sigue=()=>{if(!pide)pide=requestAnimationFrame(cuadro)};
 ['pointermove','pointerdown'].forEach(n=>addEventListener(n,e=>{if(n==='pointermove'&&raton&&raton[0]===e.clientX&&raton[1]===e.clientY)return;raton=[e.clientX,e.clientY];visto=performance.now();if(ve)sigue()},{passive:true}));
  ['pointermove','pointerdown','keydown','wheel','scroll','touchstart'].forEach(n=>{let u='';addEventListener(n,e=>{const p=e.clientX+','+e.clientY;if(n==='pointermove'&&p===u)return;u=p;actividad=performance.now()},{passive:true})});
+ // En el celular los ojos siguen el dedo también mientras se baja por la página
+ addEventListener('touchmove',e=>{const q=e.touches[0];raton=[q.clientX,q.clientY];visto=actividad=performance.now()},{passive:true});
  // ¿El punto está sobre el camaleón?
  const encima=e=>{const R=cv.getBoundingClientRect(),k=cv.width/R.width,p=new Uint8Array(4);pinta();gl.readPixels((e.clientX-R.left)*k,cv.height-(e.clientY-R.top)*k,1,1,gl.RGBA,gl.UNSIGNED_BYTE,p);return p[3]>0};
- const toca=()=>{const t=performance.now();if(t-oculto<INVISIBLE){oculto=-1e9;return}cerrado=t;toques=toques.filter(q=>t-q<3000).concat(t);if(toques.length>=TOQUES){toques=[];oculto=t+250;finMareo=0}sigue()};
+ const toca=()=>{const t=performance.now();if(t-oculto<INVISIBLE){if(t-oculto>1500)oculto=-1e9;return}cerrado=t;toques=toques.filter(q=>t-q<3000).concat(t);if(toques.length>=TOQUES){toques=[];oculto=t+250;finMareo=0}sigue()};
  cv.addEventListener('pointerdown',e=>{mano=[e.clientX,e.clientY];movido=0;apretado=encima(e);cv.setPointerCapture(e.pointerId);sigue()});
  cv.addEventListener('pointermove',e=>{if(!mano)return;const dx=e.clientX-mano[0],dy=e.clientY-mano[1];movido+=Math.hypot(dx,dy);mano=[e.clientX,e.clientY];if(movido<6)return;apretado=false;giro+=dx*.01;giros+=Math.abs(dx*.01);inc=Math.max(-.25,Math.min(.75,inc+dy*.006));vel=Math.max(-5,Math.min(5,dx*.8));sigue()});
  cv.addEventListener('pointerup',()=>{if(mano&&movido<6){if(apretado||nada>0)toca()}else suelto=performance.now();mano=null;apretado=false;sigue()});
