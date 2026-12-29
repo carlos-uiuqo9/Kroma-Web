@@ -23,7 +23,14 @@ footer{background:var(--lapiz);color:#fff;padding-block:44px;display:flex;justif
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* iPhone y pantallas táctiles */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}button,a,summary,label,select{touch-action:manipulation}button,summary{-webkit-user-select:none;user-select:none}
-</style></head><body data-plan="1">
+</style>
+<script>
+// Si el teléfono tiene "Reducir movimiento", la página parte quieta. Con el botón de la portada la persona la activa y se recuerda aquí.
+(()=>{const Q='(prefers-reduced-motion:reduce)',m=matchMedia(Q).matches;let on=/[?&]mover=1/.test(location.search);try{on=on||localStorage.getItem('mover')==='1'}catch{}
+window.MENOS=m&&!on;if(!m||!on)return;const o=matchMedia.bind(window);window.matchMedia=q=>/reduced-motion/.test(q)?{matches:false,media:q,addEventListener(){},removeEventListener(){}}:o(q);
+for(const s of document.styleSheets)try{for(let i=s.cssRules.length;i--;)if(/reduced-motion/.test(s.cssRules[i].conditionText||''))s.deleteRule(i)}catch{}})();
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(+r||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+</script></head><body data-plan="1">
 <header class="top m"><a class="marca" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V18L20 3l18 15v20H25V24H15v14Z" fill="#1c3fd1"/><path d="M15 24h10v14H15z" fill="#d8f04a"/></svg>Raulí Obras</a><button id="menu" aria-expanded="false" aria-controls="nav">Menú</button><nav id="nav" aria-label="Páginas"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav></header>
 <main>
 <div data-p="inicio"><section class="hero m"><div><h1>Tu casa, bien hecha desde el plano</h1><p>Remodelamos cocinas, livings y oficinas. Medimos, diseñamos y construimos con el mismo equipo.</p><div class="ac"><a class="b" href="#contacto">Pedir una visita</a><a class="b l" href="#trabajos">Ver trabajos</a></div></div><figure class="cota" data-a="4,20 m" data-h="2,60 m"><img src="fotos/obra-modern-kitchen.webp" alt="Cocina remodelada con isla de madera y cubiertas claras"></figure></section>
