@@ -50,9 +50,9 @@ footer{align-items:center;border-top:1px solid var(--line);padding:calc(24*var(-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Camaleón 3D de la portada; si el navegador no puede mostrarlo quedan los rombos */
 #libelula{position:fixed;left:0;top:0;z-index:6;pointer-events:none;will-change:transform}#camaleon{display:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y;cursor:grab;border-radius:calc(12*var(--p))}#camaleon:active{cursor:grabbing}
-.con3d{background-image:none;border:0;display:grid;grid-template-columns:minmax(0,50vw) minmax(0,1fr);align-items:center;padding-right:max(2vw,calc(50vw - var(--half) - calc(40*var(--p))))}.con3d #camaleon{display:block;width:100%;height:clamp(calc(340*var(--p)),40vw,calc(540*var(--p)))}
-@media(max-width:860px) and (orientation:landscape){.con3d #camaleon{align-self:start;height:min(calc(100svh - 96px),44vw)}.con3d .say{padding-block:20px;gap:14px}}
-@media(max-width:860px) and (orientation:portrait){.con3d{grid-template-columns:minmax(0,1fr);padding:0}.con3d #camaleon{order:-1;height:clamp(230px,min(72vw,40svh),440px)}.con3d .say{padding:4px max(5vw,16px) 40px;gap:16px}}
+.con3d{background-image:none;border:0;display:grid;grid-template-columns:minmax(0,50vw) minmax(0,1fr);align-items:center;padding-right:max(2vw,calc(50vw - var(--half) - calc(40*var(--p))))}.con3d .g1{display:block;width:100%;height:clamp(calc(340*var(--p)),40vw,calc(540*var(--p)))}
+@media(max-width:860px) and (orientation:landscape){.con3d .g1{align-self:start;height:min(calc(100svh - 96px),44vw)}.con3d .say{padding-block:20px;gap:14px}}
+@media(max-width:860px) and (orientation:portrait){.con3d{grid-template-columns:minmax(0,1fr);padding:0}.con3d .g1{order:-1;height:clamp(230px,min(72vw,40svh),440px)}.con3d .say{padding:4px max(5vw,16px) 40px;gap:16px}}
 @media(max-width:480px){header{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}.logo img{height:44px!important}.logo{font-size:18px!important}nav{gap:clamp(10px,3.2vw,14px)!important;font-size:14px!important}#abrir{width:52px;height:52px}}
 @media(max-width:350px){.logo [data-brand]{display:none}}
 header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .redes>*{width:calc(42*var(--p));height:calc(42*var(--p))}
@@ -67,6 +67,47 @@ header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .
 @media(max-width:860px){.rubros{grid-template-columns:minmax(0,1fr)}.todos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.todos{grid-template-columns:minmax(0,1fr);gap:26px}.cmp{font-size:14px;line-height:1.35}.cmp th,.cmp td{padding:12px 4px}.cmp th:first-child{width:37%;padding-right:8px}.cmp thead th{font-size:13px;letter-spacing:-.01em}.rubros li{grid-template-columns:minmax(0,1fr)}.rubros p,.rubros a{grid-row:auto;grid-column:1}.rubros a{justify-self:start}}
 @media(max-width:350px){.cmp thead th{font-size:11px}.cmp th,.cmp td{padding-inline:2px}}
+/* ===== Escenas al bajar ===== */
+.guarida{display:none}.vivo .guarida,.vivo #camaleon{display:block}#camaleon{width:100%;height:100%}
+/* Planes: qué necesitas */
+.busca{border:0;margin:calc(30*var(--p)) 0 0;padding:0}.busca legend{font-weight:600;padding:0;margin-bottom:calc(12*var(--p))}.fichas{display:flex;flex-wrap:wrap;gap:calc(10*var(--p))}
+.fichas button,.muestras button{font:500 calc(15*var(--p)) Inter,sans-serif;color:#fff;background:#121212;border:1px solid #5c5c5c;border-radius:99px;min-height:calc(44*var(--p));padding:0 calc(18*var(--p));cursor:pointer;transition:background .2s,color .2s,transform .2s}.fichas button:hover{border-color:#00eeff}.fichas button:active{transform:scale(.96)}.fichas button[aria-pressed=true]{background:#00eeff;border-color:#00eeff;color:#000;font-weight:600}
+#consejo{margin-top:calc(14*var(--p));min-height:1.6em;color:var(--soft)}#consejo b{color:#00eeff}
+.plan{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s,border-color .3s,box-shadow .4s}.plans.eligio .plan{opacity:.5;border-color:var(--line)}.plans.eligio .plan.rec{opacity:1;border-color:#00eeff;transform:translateY(calc(-10*var(--p)));box-shadow:0 calc(18*var(--p)) calc(50*var(--p)) -20px #00eeff66}.plans.eligio .plan:is(:hover,:focus-within){opacity:1}
+/* Rubros: la página de ejemplo y el camaleón se adaptan juntos */
+.adapta{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:calc(64*var(--p));margin-top:calc(20*var(--p));align-items:start}
+.rubros{display:block;margin:0}.rubros li{display:grid;grid-template-columns:minmax(0,1fr);border:0;min-height:42vh;align-content:center;padding:calc(20*var(--p)) 0 calc(20*var(--p)) calc(26*var(--p));position:relative;opacity:.42;transition:opacity .4s}.rubros li.on{opacity:1}.rubros li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#262626}.rubros li.on::before{background:linear-gradient(var(--c1,#ff2768),var(--c2,#00eeff))}
+.rubros li h3 button{all:unset;cursor:pointer;font:inherit}.rubros li h3 button:focus-visible{outline:3px solid #00eeff;outline-offset:4px}.rubros li h3{font-size:calc(28*var(--p))}.rubros li p{grid-row:auto;font-size:calc(17*var(--p))}.rubros li a{grid-row:auto;grid-column:1;justify-self:start}
+.vitrina{position:sticky;top:calc(96*var(--p));height:calc(100svh - 112*var(--p));min-height:340px;display:grid;align-items:center}
+.escenario{position:relative;height:min(100%,calc(660*var(--p)));display:grid;align-items:center}.panal{position:absolute;inset:4% 12%;background:var(--fo);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:background .7s}.escenario .guarida{height:86%;position:relative;z-index:1}.objeto{position:absolute;left:3%;bottom:3%;width:27%;aspect-ratio:.9;background:var(--so2,#000);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;z-index:2;background:#0d0d10}.objeto svg{width:62%}.objeto .u{fill:var(--c1)}.objeto .d{fill:var(--c2)}.objeto .o{fill:#fff}.cambia{animation:cambia .55s cubic-bezier(.2,.8,.2,1)}
+.maq{container-type:inline-size;border-radius:calc(14*var(--p));overflow:hidden;background:var(--fo);color:var(--ti);border:1px solid #3a3a3a;transition:background .6s,color .6s}
+.barra{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#1d1d20;color:#cfcfcf;font-size:13px}.barra i{width:10px;height:10px;border-radius:50%;background:#4a4a4f}.barra span{margin-left:10px;background:#0b0b0d;border-radius:99px;padding:3px 14px;flex:1;max-width:300px;white-space:nowrap;overflow:hidden}
+.pag{font-size:clamp(11px,2.15cqw,22px);line-height:1.4;padding:1.5em 2em 1.7em;display:grid;gap:1.3em}.pag>*{min-width:0}.cab{display:flex;align-items:center;justify-content:space-between;font-weight:600}.cab b{display:flex;align-items:center;gap:.5em}.cab b::before{content:"";width:1.2em;height:1.35em;background:var(--c1);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:background .6s}.cab span{opacity:.75}
+.fr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1em;align-items:center}.fr strong{display:block;font:800 2.35em/1.05 Manrope,Inter,sans-serif;letter-spacing:-.02em;text-wrap:balance}.fr em{font-style:normal;display:block;margin:.6em 0 .9em;opacity:.8}.pag button,.bot{font:600 1em Inter,sans-serif;border:0;border-radius:.5em;background:var(--c1);color:var(--so);padding:.6em 1.1em;min-height:0;cursor:pointer;display:inline-block;transition:background .6s,color .6s}
+.fr svg{width:100%;height:10.5em;display:block}.fr svg .u{fill:var(--c1)}.fr svg .d{fill:var(--c2)}.fr svg .o{fill:var(--ti)}.fr svg *{transition:fill .6s}
+.mod{display:grid;gap:.6em}.mod.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.mod div{background:color-mix(in srgb,var(--ti) 9%,transparent);color:var(--ti);border-radius:.6em;padding:.7em .8em;text-align:left}
+@keyframes cambia{from{opacity:0;transform:translateY(12px)}}
+/* Escamas que se encienden */
+#incluye{position:relative;isolation:isolate}#piel{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* Proceso: la página se arma al bajar */
+.pista{overflow:clip;height:380vh;padding-top:0;padding-bottom:0}.fija{position:sticky;top:0;height:100vh;height:100svh;padding-top:calc(89*var(--p));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:calc(60*var(--p));align-items:center}
+.pista ol{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(6*var(--p));margin-top:calc(26*var(--p))}.pista ol li{background:none;border:0;border-left:3px solid #262626;border-radius:0;padding:calc(10*var(--p)) calc(20*var(--p));opacity:.45;transition:opacity .4s,border-color .4s}.pista ol li.on{opacity:1;border-color:#ff2768}.pista ol li.on:nth-child(even){border-color:#00eeff}
+.obra{perspective:1400px;position:relative}.obra .maq{background:#0b0b0d;color:var(--ti);overflow:visible;box-shadow:0 0 calc(var(--d)*90px) calc(var(--d)*-10px) var(--c1)}.obra .barra{border-radius:calc(13*var(--p)) calc(13*var(--p)) 0 0}.obra .pag{position:relative;padding-block:2em 2.2em}.obra .pag::before{content:"";position:absolute;inset:0;background:var(--fo);opacity:var(--c);border-radius:0 0 calc(13*var(--p)) calc(13*var(--p));transition:background .4s}
+.pz{position:relative;--m:calc(1 - var(--a));transform:translate3d(calc(var(--x)*var(--m)*1em),calc(var(--y)*var(--m)*1em),0) rotate(calc(var(--r)*var(--m)*1deg)) scale(calc(1 - .15*var(--m)));will-change:transform}.pz::after{content:"";position:absolute;inset:-.25em;border:1.5px dashed #00eeff;border-radius:.5em;opacity:calc(1 - var(--c));background:color-mix(in srgb,#00eeff calc((1 - var(--b))*10%),transparent);pointer-events:none}.pz:nth-child(even)::after{border-color:#ff2768;background:color-mix(in srgb,#ff2768 calc((1 - var(--b))*12%),transparent)}.pz>*{opacity:var(--b);filter:grayscale(calc(1 - var(--c)))}.obra .fr{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.obra .cab{display:flex}
+.obra .pag{color:color-mix(in srgb,var(--ti) calc(var(--c)*100%),#fff)}
+.muestras{display:flex;align-items:center;gap:10px;margin-top:calc(16*var(--p));min-height:44px;opacity:0;visibility:hidden;transition:opacity .3s;flex-wrap:wrap}.muestras.on{opacity:1;visibility:visible}.muestras button{width:44px;min-height:44px;padding:0;border:2px solid #5c5c5c}.muestras button[aria-pressed=true]{border-color:#fff;outline:2px solid #fff;outline-offset:2px}
+.vivo-ya{position:absolute;right:14px;top:6px;z-index:3;background:#00eeff;color:#000;font:600 13px/22px Inter,sans-serif;border-radius:99px;padding:0 12px;opacity:var(--d);transform:scale(calc(.6 + .4*var(--d)))}
+.g3{height:clamp(210px,34svh,calc(340*var(--p)));margin-bottom:calc(-34*var(--p));position:relative;z-index:2}
+.ask{align-items:start}
+.pista.suelta{height:auto;padding-block:calc(60*var(--p))}.suelta .fija{position:static;height:auto;padding-top:0}.suelta ol li{opacity:1}
+@media(max-width:860px){.adapta{grid-template-columns:minmax(0,1fr);gap:0}.vitrina{order:-1;top:0;height:46svh;min-height:260px;padding:8px 0;background:#000;z-index:3}.plans.eligio .rec{order:-1}.rubros li{min-height:44svh}.pag{font-size:clamp(10px,2.7cqw,20px);padding:1.1em 1.3em 1.2em;gap:.9em}.fr svg{height:8em}
+.fija{grid-template-columns:minmax(0,1fr);gap:18px;align-content:center;padding-top:16px}.pista ol{margin-top:14px}.pista:not(.suelta) ol li{grid-area:1/1;opacity:0;visibility:hidden}.pista:not(.suelta) ol li.on{opacity:1;visibility:visible}}
+@media(min-width:481px) and (max-width:860px){.vitrina{top:89px}.fija{padding-top:100px}}
+@media(max-width:950px) and (max-height:480px) and (orientation:landscape){.adapta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.vitrina{order:0;top:92px;height:calc(100svh - 100px);min-height:0}.rubros li{min-height:62svh}}
+html:not(.vivo) .objeto{position:static;width:46%;justify-self:center;grid-area:1/1;background:none;clip-path:none}html:not(.vivo) .escenario .guarida{grid-area:1/1}#piel{opacity:.65}
+@media(max-width:480px) and (max-height:640px){.fija{gap:12px;padding-top:8px}.pista h2{font-size:21px;margin:0}.pista ol{margin-top:6px}.pag{padding:.8em 1em;gap:.6em}.muestras{gap:5px;margin-top:8px;padding-right:60px;flex-wrap:nowrap}.muestras span{display:none}.muestras button{width:36px;flex:none}}
+@media(max-width:480px){.fichas button{font-size:14px;padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.plan,.maq,.maq *,.rubros li,.pista ol li{transition:none!important;animation:none!important}}
 /* Entrada: el camaleón se forma con hexágonos, que luego cubren la pantalla y se retiran desde el centro (ver entrada() en el script) */
 #intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-content:center;justify-items:center;gap:22px;cursor:pointer;animation:quita .4s 12s both}
 #intro svg{width:min(400px,68vw);overflow:visible;opacity:0}
@@ -81,9 +122,9 @@ header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .
 <main>
 <section class="hero" id="inicio">
 <div class="say"><h1>Tu página web, del tamaño que tu negocio necesita</h1><p>Tres planes: una página para que te encuentren, un sitio completo para explicar lo que haces o una tienda para vender en línea.</p><div style="display:flex;gap:calc(12*var(--p));flex-wrap:wrap"><a class="btn main" href="#planes">Ver planes y precios</a><a class="btn alt" href="#pedir">Pedir mi página</a></div></div>
-<canvas id="camaleon" tabindex="0" role="button" aria-label="Camaleón de la marca en 3D. Usa las flechas para girarlo y Enter para tocarlo."></canvas>
+<div class="guarida g1"><canvas id="camaleon" tabindex="0" role="button" aria-label="Camaleón de la marca en 3D. Usa las flechas para girarlo y Enter para tocarlo."></canvas></div>
 </section>
-<section class="band" id="planes"><h2>Planes y precios</h2><p class="lead">Cada plan suma sobre el anterior. Elige según lo que quieres que haga tu página hoy.</p><div class="plans" id="plans"></div><h3 class="sub" id="comparar">Compara los planes</h3><table class="cmp"><thead><tr><th scope="col">Qué incluye</th><th scope="col">Básico</th><th scope="col">Intermedio</th><th scope="col">Avanzado</th></tr></thead><tbody>
+<section class="band" id="planes"><h2>Planes y precios</h2><p class="lead">Cada plan suma sobre el anterior. Elige según lo que quieres que haga tu página hoy.</p><fieldset class="busca"><legend>¿Qué necesitas? Toca todo lo que te sirva.</legend><div class="fichas" id="fichas"></div></fieldset><p id="consejo" aria-live="polite"></p><div class="plans" id="plans"></div><h3 class="sub" id="comparar">Compara los planes</h3><table class="cmp"><thead><tr><th scope="col">Qué incluye</th><th scope="col">Básico</th><th scope="col">Intermedio</th><th scope="col">Avanzado</th></tr></thead><tbody>
 <tr><th scope="row">Páginas</th><td>1</td><td>Hasta 5</td><td>Hasta 5, más la tienda</td></tr>
 <tr><th scope="row">Se adapta a celular, tableta y computador</th><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td></tr>
 <tr><th scope="row">Botón de WhatsApp, mapa, horario y redes</th><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td></tr>
@@ -95,15 +136,15 @@ header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .
 <tr><th scope="row">Reservas o citas</th><td class="nop"><span>No incluido</span></td><td class="nop"><span>No incluido</span></td><td class="si"><span>Sí</span></td></tr>
 <tr><th scope="row">Panel para editar y ver tus visitas</th><td class="nop"><span>No incluido</span></td><td class="nop"><span>No incluido</span></td><td class="si"><span>Sí</span></td></tr>
 </tbody></table><p class="note" id="note"></p></section>
-<section class="band" id="rubros"><h2>¿Qué página le sirve a tu negocio?</h2><p class="lead">Algunas ideas según lo que haces. Si tu rubro no está, cuéntanos y vemos cuál te conviene.</p><ul class="rubros">
-<li><h3>Restaurantes y cafeterías</h3><p>Tu carta, el horario, el mapa y un botón para pedir por WhatsApp.</p><a href="#pedir" data-p="0">Plan Básico</a></li>
-<li><h3>Peluquerías, barberías y estética</h3><p>Servicios con sus precios, fotos de trabajos y, si quieres, reserva de hora en línea.</p><a href="#pedir" data-p="2">Plan Avanzado</a></li>
-<li><h3>Talleres, gasfitería y construcción</h3><p>Qué trabajos haces, en qué comunas atiendes y fotos de antes y después.</p><a href="#pedir" data-p="1">Plan Intermedio</a></li>
-<li><h3>Profesionales independientes</h3><p>Tu experiencia, tus servicios y un formulario para que te contacten con su consulta.</p><a href="#pedir" data-p="1">Plan Intermedio</a></li>
-<li><h3>Tiendas y emprendimientos</h3><p>Catálogo con fotos y precios, carrito y pago en línea, sin responder cada mensaje a mano.</p><a href="#pedir" data-p="2">Plan Avanzado</a></li>
-<li><h3>Negocios que recién parten</h3><p>Una página simple para tener presencia propia y un enlace que compartir en tus redes.</p><a href="#pedir" data-p="0">Plan Básico</a></li>
-</ul></section>
-<section class="band" id="incluye"><h2>Lo que trae cualquier plan</h2><p class="lead">Desde el Básico hasta el Avanzado, estos seis puntos van siempre.</p><ul class="todos">
+<section class="band" id="rubros"><h2>¿Qué página le sirve a tu negocio?</h2><p class="lead">Un camaleón toma los colores de donde está. Tu página, los de tu negocio. Baja o toca un rubro y mira cómo cambia.</p><div class="adapta"><ul class="rubros">
+<li><h3><button type="button">Restaurantes y cafeterías</button></h3><p>Tu carta, el horario, el mapa y un botón para pedir por WhatsApp.</p><a href="#pedir" data-p="0">Plan Básico</a></li>
+<li><h3><button type="button">Peluquerías, barberías y estética</button></h3><p>Servicios con sus precios, fotos de trabajos y, si quieres, reserva de hora en línea.</p><a href="#pedir" data-p="2">Plan Avanzado</a></li>
+<li><h3><button type="button">Talleres, gasfitería y construcción</button></h3><p>Qué trabajos haces, en qué comunas atiendes y fotos de antes y después.</p><a href="#pedir" data-p="1">Plan Intermedio</a></li>
+<li><h3><button type="button">Profesionales independientes</button></h3><p>Tu experiencia, tus servicios y un formulario para que te contacten con su consulta.</p><a href="#pedir" data-p="1">Plan Intermedio</a></li>
+<li><h3><button type="button">Tiendas y emprendimientos</button></h3><p>Catálogo con fotos y precios, carrito y pago en línea, sin responder cada mensaje a mano.</p><a href="#pedir" data-p="2">Plan Avanzado</a></li>
+<li><h3><button type="button">Negocios que recién parten</button></h3><p>Una página simple para tener presencia propia y un enlace que compartir en tus redes.</p><a href="#pedir" data-p="0">Plan Básico</a></li>
+</ul><div class="vitrina"><div class="escenario" id="escenario"><i class="panal"></i><div class="guarida g2"></div><div class="objeto" id="objeto" aria-hidden="true"></div></div></div></div></section>
+<section class="band" id="incluye"><canvas id="piel" aria-hidden="true"></canvas><h2>Lo que trae cualquier plan</h2><p class="lead">Desde el Básico hasta el Avanzado, estos seis puntos van siempre. Pasa el mouse o el dedo por las escamas.</p><ul class="todos">
 <li><h3>Se ve bien en el celular</h3><p>Mucha gente te va a visitar desde el teléfono, así que revisamos el diseño ahí y también en computador.</p></li>
 <li><h3>Conexión segura</h3><p>Tu página usa https, el candado del navegador, para que los datos viajen protegidos y no aparezca el aviso de «sitio no seguro».</p></li>
 <li><h3>Lista para Google</h3><p>Dejamos el título, la descripción y la configuración básica. Eso ayuda a que te encuentren, aunque nadie puede prometerte el primer lugar.</p></li>
@@ -111,11 +152,11 @@ header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .
 <li><h3>Carga rápida</h3><p>Las fotos se preparan con el peso justo, para que la página abra bien también con datos móviles.</p></li>
 <li><h3>Es tuya</h3><p>Pagas una vez y la página queda a tu nombre, sin mensualidad obligatoria.</p></li>
 </ul></section>
-<section class="band dark" id="proceso"><h2>De la idea a tu página publicada</h2><ol>
+<section class="band dark pista" id="proceso"><div class="fija"><div><h2>De la idea a tu página publicada</h2><ol>
 <li><h3>Eliges el plan</h3><p>Nos cuentas qué hace tu negocio y qué quieres lograr con la página.</p></li>
 <li><h3>Envías tu material</h3><p>Logo, textos, fotos y datos de contacto.</p></li>
 <li><h3>Revisas el diseño</h3><p>Ves la página antes de que salga y pides los ajustes.</p></li>
-<li><h3>La publicamos</h3><p>Queda en línea con tu dirección web, lista para compartir.</p></li></ol></section>
+<li><h3>La publicamos</h3><p>Queda en línea con tu dirección web, lista para compartir.</p></li></ol></div><div class="obra" id="obra"><div class="maq" id="obra-maq"></div><div class="muestras" id="muestras"><span>Prueba otros colores:</span></div></div></div></section>
 <section class="band faq" id="preguntas"><h2>Preguntas frecuentes</h2><div>
 <details open><summary>¿Qué plan me conviene?</summary><p>Básico si solo necesitas que te encuentren y te escriban. Intermedio si tienes varios servicios que explicar o trabajos que mostrar. Avanzado si quieres cobrar o recibir reservas desde la página.</p></details>
 <details><summary>Ya uso Instagram o Facebook, ¿para qué una página?</summary><p>Las redes atraen gente, pero los datos importantes se pierden entre publicaciones. En la página, tus servicios, horario y contacto están siempre en el mismo lugar.</p></details>
@@ -131,7 +172,7 @@ header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .
 <label>Tu nombre<input id="nombre" autocomplete="name"></label>
 <label>Tu negocio<input id="negocio" autocomplete="organization"></label>
 <label>Plan<select id="plan"></select></label></form></div>
-<div class="msg"><h3>Tu mensaje</h3><p id="out"></p><div id="send"></div></div></section>
+<div><div class="guarida g3"></div><div class="msg"><h3>Tu mensaje</h3><p id="out"></p><div id="send"></div></div></div></section>
 </main>
 <footer><span data-brand></span><div class="redes"></div><a href="#planes">Volver a los planes</a></footer>
 <aside id="ayuda" hidden aria-label="Dudas"><h3>¿Tienes una duda?</h3><p>Escríbela y te respondemos por WhatsApp.</p><label for="duda">Tu pregunta</label><textarea id="duda" rows="3"></textarea><button class="btn main" id="duda-ok" type="button"></button><a href="#preguntas" id="duda-faq">Ver preguntas frecuentes</a></aside>
@@ -284,16 +325,16 @@ else if(g.x>5.5){float c=cos(T.w),d=sin(T.w);a.x+=.6267;a.xz=vec2(a.x*c-a.z*d,a.
 else if(g.x>4.5){float w=max(0.,(g.y-.4)/.6),r=T.z*w,c=cos(r),d=sin(r);vec2 e=vec2(.947,-.687);a.xy=e+mat2(c,d,-d,c)*(a.xy-e);r=T.y*g.y;c=cos(r);d=sin(r);a.x-=1.;a.xz=vec2(a.x*c-a.z*d,a.x*d+a.z*c);a.x+=1.;s.xz=vec2(s.x*c-s.z*d,s.x*d+s.z*c);}
 else if(g.x>.5)a+=L[int(g.x-.5)]*g.y;
 vec3 h=vec3(-.84,.34667,.29333*sign(o));if(o>.5){a=h+A*(a-h);s=A*n;}else if(o<-.5){a=h+B*(a-h);s=B*n;}if(g.x<.5||g.x>4.5)a+=m;else a+=m*(1.-g.y);vec3 q=G(a);N=G(s);float R=cos(e.z),S=sin(e.z);q.y+=.95;q.xy=vec2(q.x*R-q.y*S,q.x*S+q.y*R);q.y-=.95;q.x+=K.w;if(g.x>9.5){float f=fract(F+g.y),w=.17*(.6+.7*f)*sin(3.1416*f)*D.w,z=.25*sin(f*7.);q=D.xyz+vec3(p.x*cos(z)-p.y*sin(z),p.x*sin(z)+p.y*cos(z),0.)*w+vec3(-.12-.32*f+.06*sin(f*9.),.62*f,.2);N=vec3(0.,.5,1.);}C=c;U=u;W=q;float d=7.-q.z;gl_Position=vec4(q.x*e.x,q.y*e.y,(d-4.5)/5.*2.*d-d,d);}`));
- gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 N,C,U,W;varying float I;uniform sampler2D t;uniform vec2 H;
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 N,C,U,W;varying float I;uniform sampler2D t;uniform vec2 H;uniform vec3 X,Y;uniform float O;
 float azar(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*437.58);}
-void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*.5,b=mod(f-r*.5,r)-r*.5,c=dot(a,a)<dot(b,b)?a:b;if(azar(mod(floor((f-c)*2.+.5),97.))<H.x*1.5-.5*I)discard;}vec3 v=normalize(vec3(0,0,7)-W),n=normalize(N);if(dot(n,v)<0.)n=-n;vec3 c=mix(texture2D(t,U.xy).rgb,C,U.z);float k=max(dot(n,normalize(vec3(-.45,.75,.65))),0.),b=max(dot(n,normalize(vec3(.9,.15,.1))),0.);float o=step(max(c.r,max(c.g,c.b)),.3);vec3 l=c*(.58+.52*k+.12*b);l+=o*vec3(.13,.155,.23)*(k*k+.55*b);gl_FragColor=vec4(l,1);}`));
+void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*.5,b=mod(f-r*.5,r)-r*.5,c=dot(a,a)<dot(b,b)?a:b;if(azar(mod(floor((f-c)*2.+.5),97.))<H.x*1.5-.5*I)discard;}vec3 v=normalize(vec3(0,0,7)-W),n=normalize(N);if(dot(n,v)<0.)n=-n;vec3 c=mix(texture2D(t,U.xy).rgb,C,U.z);if(O>0.){float a=clamp((c.r-.075)/.925,0.,1.),b=clamp((c.g-.088-a*.065)/.845,0.,1.);c=vec3(.075,.088,.135)*max(0.,1.-a-b)+a*X+b*Y;}float k=max(dot(n,normalize(vec3(-.45,.75,.65))),0.),b=max(dot(n,normalize(vec3(.9,.15,.1))),0.);float o=step(max(c.r,max(c.g,c.b)),.3);vec3 l=c*(.58+.52*k+.12*b);l+=o*vec3(.13,.155,.23)*(k*k+.55*b);gl_FragColor=vec4(l,1);}`));
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(pr));return}gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);
  'pncuog'.split('').forEach((a,i)=>{const l=gl.getAttribLocation(pr,a);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,[3,3,3,3,1,2][i],gl.FLOAT,false,60,[0,12,24,36,48,52][i])});
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tx);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
- const ur=gl.getUniformLocation(pr,'r'),ue=gl.getUniformLocation(pr,'e'),uo=['A','B'].map(n=>gl.getUniformLocation(pr,n)),[uL,um,uT,uH,uQ,uK,uZ,uD,uF]=['L','m','T','H','Q','K','Z','D','F'].map(n=>gl.getUniformLocation(pr,n)),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const ur=gl.getUniformLocation(pr,'r'),ue=gl.getUniformLocation(pr,'e'),uo=['A','B'].map(n=>gl.getUniformLocation(pr,n)),[uL,um,uT,uH,uQ,uK,uZ,uD,uF,uX,uY,uO]=['L','m','T','H','Q','K','Z','D','F','X','Y','O'].map(n=>gl.getUniformLocation(pr,n)),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const VUELTA=16; // segundos que tarda en dar una vuelta completa
  let giro=.62,inc=.16,vel=1,mano=null,raton=null,visto=-1e9,ve=true,antes=0,pide=0;
  // Reacciones: cambia estos números a gusto
@@ -302,6 +343,11 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
  const TOQUES=5;        // toques seguidos para que se vuelva invisible
  const INVISIBLE=3500;  // milisegundos que se queda invisible
  const SUENO=30;       // segundos sin que nadie haga nada para que se duerma
+ // El camaleón se muda a la guarida que esté a la vista y toma los colores del rubro elegido
+ const guaridas=[...document.querySelectorAll('.guarida')],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);let casa=0,piel1=[...ROSA],piel2=[...CELESTE];
+ const mudanza=d=>{let m=casa,v=0;guaridas.forEach((g,i)=>{const q=g.getBoundingClientRect(),w=Math.min(q.bottom,innerHeight)-Math.max(q.top,0)+(i===casa?20:0);if(w>v){v=w;m=i}});if(m!==casa){casa=m;guaridas[m].append(cv)}
+  const p=casa===1&&rubroActivo>=0?PALETAS[rubroActivo]:PALETAS[5],k=quieto?1:1-Math.exp(-d*4);[[piel1,rgb(p[2])],[piel2,rgb(p[3])]].forEach(([a,b])=>a.forEach((_,i)=>a[i]+=(b[i]-a[i])*k));
+  const c=document.activeElement;if(casa===2&&c&&$('f').contains(c)){const q=c.getBoundingClientRect();raton=[q.left+Math.min(q.width-20,16+(c.value||'').length*9),q.top+q.height/2];visto=performance.now()}};
  let sueno=0,actividad=0,reloj=0,paso=0,andar=0,cierra=0,parpadeo=2,apretado=false,cerrado=-1e9,movido=0,giros=0,mareo=0,finMareo=0,rueda=0,toques=[],oculto=-1e9,nada=0,suelto=-1e9;
  const ATENTO=4000; // milisegundos que sigue mirando después del último movimiento del mouse
  const TOPE=.8,mira=[[0,0],[0,0]];
@@ -343,7 +389,7 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
    const[hx,hy,px]=enPantalla(flota,R),dist=Math.hypot(hx-ins.x,hy-ins.y),visible=hx>20&&hx<innerWidth-20&&hy>70&&hy<innerHeight-30&&R.bottom<innerHeight+R.height*.45;
    ins.t+=d;let mx=ins.mx,my=ins.my,tope=300;
    if(ins.modo===1){quietud();
-    const seVa=dormido||(ins.t>22&&!visible);
+    const seVa=dormido||(ins.t>9&&!visible);
     if(seVa){mx=ins.x<innerWidth/2?-200:innerWidth+200;my=ins.y-60;if(ins.x<-110||ins.x>innerWidth+110){ins.modo=0;lib.hidden=true;espera=azar(...HAMBRE);return}}
     else if(visible&&libre&&ins.t>ins.fin){mx=hx;my=hy}
     else if(Math.hypot(mx-ins.x,my-ins.y)<50)rumbo();
@@ -374,12 +420,12 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
   gl.uniform3fv(uL,sube);vaiven=[vivo*(1-sueno)*.035*Math.sin(reloj*1.4),vivo*((1-sueno)*.012*Math.sin(reloj*2.1)+andar*.018*Math.sin(paso*2))+sueno*(.022*Math.sin(reloj*1.5)-.15)];gl.uniform3f(um,...vaiven,mareo*.05*Math.sin(reloj*3.1));
   gl.uniform4f(uT,cierra,vivo*((1-.85*sueno)*.42*Math.sin(reloj*1.5)+mareo*.3*Math.sin(reloj*6)),vivo*(1-sueno)*.3*Math.sin(reloj*.9)-sueno*.45,rueda);gl.uniform2f(uH,nada,9*k);
   gl.uniform4f(uQ,...bicho,tam);gl.uniform4f(uK,.45+.25*Math.sin(reloj*1.7),Math.sin(reloj*38),boca,.5*lejos);gl.uniform3f(uZ,...punta);
-  gl.drawArrays(gl.TRIANGLES,0,FIGURA);if(mareo>.02)gl.drawArrays(gl.TRIANGLES,FIGURA,CAZA-FIGURA);
+  gl.uniform3f(uX,...piel1);gl.uniform3f(uY,...piel2);gl.uniform1f(uO,1);gl.drawArrays(gl.TRIANGLES,0,FIGURA);gl.uniform1f(uO,0);if(mareo>.02)gl.drawArrays(gl.TRIANGLES,FIGURA,CAZA-FIGURA);
   if(tam>0)gl.drawArrays(gl.TRIANGLES,CAZA,ZETAS-CAZA);
   if(sueno>.05){const o=enMundo([-1.2,.42,0]);gl.uniform4f(uD,o[0]+.5*lejos,o[1],o[2],sueno);gl.uniform1f(uF,reloj*.28);gl.drawArrays(gl.TRIANGLES,ZETAS,V.length/15-ZETAS)}};
  const cuadro=t=>{pide=0;const d=antes?Math.min(t-antes,50)/1000:0;antes=t;
   const fuera=!$('intro')&&!$('escamas'),R=cv.getBoundingClientRect(),dormido=!quieto&&fuera&&caza<0&&mareo===0&&t-oculto>INVISIBLE+1500&&t-actividad>SUENO*1000,mareado=mareo>0&&t<finMareo,escondido=t-oculto<INVISIBLE,atento=raton&&fuera&&!mareado&&!escondido&&t-visto<ATENTO,f=Math.min(4.35*R.width/R.height,6.1);
-  const antesG=giro;reloj+=d;
+  const antesG=giro;reloj+=d;mudanza(d);
   if(!quieto)cazar(d,!dormido&&fuera&&!mano&&!mareado&&!escondido&&nada<.05&&t-suelto>1200&&t-cerrado>900,R,dormido);
   if(!fuera)actividad=t;sueno+=((dormido?1:0)-sueno)*(1-Math.exp(-d*(dormido?1.3:5)));if(!dormido&&sueno<.01)sueno=0;
   const caza1=caza>=0;
@@ -418,8 +464,8 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
  cv.addEventListener('pointercancel',()=>{mano=null;apretado=false;sigue()});
  cv.addEventListener('keydown',e=>{const s={ArrowLeft:-.25,ArrowRight:.25}[e.key];if(s){e.preventDefault();giro+=s;vel=0;sigue()}else if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();toca()}});
  new IntersectionObserver(([e])=>{ve=e.isIntersecting;if(ve)sigue()}).observe(cv);
- addEventListener('resize',sigue);document.querySelector('.hero').classList.add('con3d');sigue()};
-camaleon();
+ if(quieto)addEventListener('scroll',sigue,{passive:true});
+ addEventListener('resize',sigue);document.querySelector('.hero').classList.add('con3d');document.documentElement.classList.add('vivo');sigue()};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)entrada();
 $('intro').addEventListener('click',()=>$('intro').remove());
 $('intro').addEventListener('animationend',e=>{if(e.target===$('intro'))$('intro').remove()});
@@ -441,6 +487,58 @@ $('duda-ok').addEventListener('click',async()=>{const d=$('duda').value.trim();i
  const t='Hola, tengo una duda: '+d;if(WHATSAPP){const l=document.createElement('a');l.href=wa(t);l.target='_blank';l.rel='noopener';document.body.append(l);l.click();l.remove();return}
  try{await navigator.clipboard.writeText(t);$('duda-ok').textContent='Pregunta copiada'}catch{$('duda').select();$('duda-ok').textContent='Selecciónala y cópiala'}setTimeout(()=>$('duda-ok').textContent='Copiar pregunta',2500)});
 ['plans','rubros'].forEach(q=>$(q).addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){$('plan').selectedIndex=+a.dataset.p;$('plan').dispatchEvent(new Event('input',{bubbles:true}))}}));
+/* ===== Escenas al bajar ===== */
+const quietud=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Colores de cada rubro: fo fondo, ti texto, c1 principal, c2 secundario, so texto sobre c1
+const PALETAS=[['#f5e6d3','#2a1710','#b5451f','#e0a458','#fff'],['#0f1a17','#f2efe6','#d8b45a','#3f9b7f','#14110a'],['#e9edf0','#14202b','#f2a900','#2f6690','#14202b'],['#f5f6fc','#1a1f4a','#3b4cca','#7fb0ff','#fff'],['#fff0f7','#3a0f2c','#8e3bd6','#ff7fae','#fff'],['#0d0d10','#ffffff','#ff2768','#00eeff','#000']];
+const viste=(e,p)=>['--fo','--ti','--c1','--c2','--so'].forEach((n,i)=>e.style.setProperty(n,p[i]));
+const dibujo=s=>`<svg viewBox="0 0 120 110" aria-hidden="true">${s}</svg>`;
+const FIGURAS=[
+ '<path class="u" d="M18 42h64l-8 46-14 10H40L26 88z"/><path class="d" d="M18 42h64l-10 12H28z"/><path class="o" d="M82 50l20 4-4 24-22 8 2-9 13-6 2-11-12-2z"/><path class="d" d="M36 32l6-12-4-12 12 12-6 12zM56 32l6-12-4-12 12 12-6 12z"/>',
+ '<path class="d" d="M20 18l12-6 34 48-8 8z"/><path class="u" d="M100 18l-12-6-34 48 8 8z"/><path class="u" d="M58 66l-12-4-18 8-4 16 12 12 16-6 6-16z"/><path class="d" d="M62 66l12-4 18 8 4 16-12 12-16-6-6-16z"/><path class="o" d="M34 78l8-4 6 6-4 10-8 0zM86 78l-8-4-6 6 4 10 8 0z"/>',
+ '<path class="d" d="M14 88l44-44 14 14-44 44-14 0z"/><path class="u" d="M58 44l-4-18 18-18 10 2-10 14 4 12 12 4 14-10 2 10-18 18-18-4z"/><path class="o" d="M22 86l8-2 2 8-8 2z"/>',
+ '<path class="u" d="M10 40h100v52l-8 8H18l-8-8z"/><path class="d" d="M10 40h100l-22 26H32z"/><path class="o" d="M44 40V26l6-6h20l6 6v14h-8V28H52v12zM52 60h16v14H52z"/>',
+ '<path class="u" d="M20 38h80l8 62H12z"/><path class="d" d="M20 38h80l-20 20H40z"/><path class="o" d="M42 46V30l10-14h16l10 14v16h-7V32l-7-9h-8l-7 9v14z"/>',
+ '<path class="u" d="M40 10l30 17v34L40 78 10 61V27z"/><path class="d" d="M80 34l30 17v34l-30 17-30-17V51z"/><path class="o" d="M60 46l10 6v16l-10 6-10-6V52z"/>'];
+const barra=u=>`<div class="barra"><i></i><i></i><i></i><span>${u}</span></div>`;
+// Rubros
+let rubroActivo=-1;const filas=[...document.querySelectorAll('.rubros li')];
+const ponRubro=i=>{if(i===rubroActivo)return;rubroActivo=i;viste(document.querySelector('.adapta'),PALETAS[i]);filas.forEach((f,k)=>{f.classList.toggle('on',k===i);f.querySelector('button').setAttribute('aria-pressed',k===i)});
+ const o=$('objeto');o.innerHTML=dibujo(FIGURAS[i]);o.classList.remove('cambia');void o.offsetWidth;o.classList.add('cambia')};
+filas.forEach((f,i)=>f.querySelector('button').addEventListener('click',()=>{ponRubro(i);f.scrollIntoView({block:'center',behavior:quietud?'auto':'smooth'})}));
+ponRubro(0);
+// Planes: qué necesitas
+const NECESITAS=[['Que me encuentren en Google',0],['Que me escriban por WhatsApp',0],['Mostrar fotos de mis trabajos',1],['Varias páginas con menú',1],['Vender en línea',2],['Recibir reservas',2],['Editar yo la página',2]];
+$('fichas').innerHTML=NECESITAS.map(([t,n])=>`<button type="button" aria-pressed="false" data-n="${n}">${t}</button>`).join('');
+$('fichas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+ const L=[...$('fichas').querySelectorAll('[aria-pressed=true]')].map(q=>+q.dataset.n),n=L.length?Math.max(...L):-1;$('plans').classList.toggle('eligio',n>=0);document.querySelectorAll('.plan').forEach((q,i)=>q.classList.toggle('rec',i===n));
+ $('consejo').innerHTML=n<0?'':`Con eso te alcanza el plan <b>${PLANES[n].n}</b>, ${PLANES[n].precio} ${MONEDA}.`;if(n>=0){$('plan').selectedIndex=n;upd()}});
+// Escamas que se encienden con el mouse, el dedo o al bajar
+(()=>{const S=$('incluye'),c=$('piel'),g=c.getContext('2d');let E=[],W=0,H=0,k=1,r=30,pide=0,base,onda=-1,antes=0;
+ const hex=(x,y,q)=>{g.beginPath();for(let i=0;i<6;i++)g.lineTo(x+q*Math.cos(Math.PI/3*i+Math.PI/6),y+q*Math.sin(Math.PI/3*i+Math.PI/6));g.closePath()};
+ const arma=()=>{W=S.clientWidth;H=S.clientHeight;k=Math.min(devicePixelRatio||1,1.5);r=Math.max(24,Math.min(46,W/46));c.width=W*k;c.height=H*k;g.setTransform(k,0,0,k,0,0);E=[];const a=r*Math.sqrt(3);for(let j=0;j*r*1.5<H+r;j++)for(let i=0;i*a<W+a;i++)E.push({x:i*a+(j%2?a/2:0),y:j*r*1.5,e:0,c:Math.random()<.5});
+  g.fillStyle='#000';g.fillRect(0,0,W,H);for(const q of E){hex(q.x,q.y,r*.94);g.fillStyle='#070708';g.fill();g.strokeStyle='#17171a';g.lineWidth=1;g.stroke()}base=document.createElement('canvas');base.width=c.width;base.height=c.height;base.getContext('2d').drawImage(c,0,0)};
+ const pinta=t=>{pide=0;const d=Math.min(.05,(t-(antes||t))/1000);antes=t;let vivos=0;if(onda>=0){onda+=d*1500;for(const q of E){const f=Math.abs(q.x*.6+q.y-onda);if(f<r*2)q.e=Math.max(q.e,.8-f/r*.3)}if(onda>W*.6+H+200)onda=-1;else vivos=1}
+  g.setTransform(1,0,0,1,0,0);g.drawImage(base,0,0);g.setTransform(k,0,0,k,0,0);for(const q of E)if(q.e>.01){vivos=1;const z=r*.94*(1-.14*Math.sin(Math.PI*Math.min(1,q.e)));hex(q.x,q.y,z);g.globalAlpha=Math.min(1,q.e*1.3);g.fillStyle=q.c?'#5c1029':'#00464d';g.fill();g.strokeStyle=q.c?'#ff2768':'#00eeff';g.lineWidth=1.5;g.stroke();g.globalAlpha=1;q.e*=Math.exp(-d*1.5)}
+  if(vivos)sigue();else antes=0};
+ const sigue=()=>{if(!pide)pide=requestAnimationFrame(pinta)};
+ const toca=(x,y,R)=>{const b=c.getBoundingClientRect();x-=b.left;y-=b.top;for(const q of E){const D=Math.hypot(q.x-x,q.y-y);if(D<R)q.e=Math.max(q.e,1.1-D/R*.7)}sigue()};
+ S.addEventListener('pointermove',e=>toca(e.clientX,e.clientY,r*2.4));S.addEventListener('pointerdown',e=>toca(e.clientX,e.clientY,r*5));S.addEventListener('touchmove',e=>toca(e.touches[0].clientX,e.touches[0].clientY,r*2.4),{passive:true});
+ arma();let an=W,al=H;new ResizeObserver(()=>{if(S.clientWidth!==an||Math.abs(S.clientHeight-al)>4){an=S.clientWidth;al=S.clientHeight;arma()}}).observe(S);
+ if(!quietud)new IntersectionObserver(([e])=>{if(e.isIntersecting){onda=0;sigue()}},{threshold:.25}).observe(S)})();
+// Proceso: la página se arma según cuánto se ha bajado
+const pista=document.querySelector('.pista'),obra=$('obra'),pasos=[...pista.querySelectorAll('ol li')],suelta=quietud||innerHeight<520;
+const PZ=[[6,-6,-14],[14,7,12],[22,-9,-16],[4,11,9],[16,13,-10]];
+$('obra-maq').innerHTML=barra('<b id="dir"></b>')+'<div class="pag">'+[`<div class="cab"><b>Tu logo</b><span>Tu menú</span></div>`,`<div class="fr"><div><strong>Aquí va lo que haces</strong><em>Tus textos, tus fotos y tus colores.</em></div>${dibujo(FIGURAS[5])}</div>`,`<div><span class="bot">Tu botón de WhatsApp</span></div>`,`<div class="mod tres"><div>Servicio</div><div>Servicio</div><div>Servicio</div></div>`,`<div class="mod tres"><div>Horario</div><div>Mapa</div><div>Redes</div></div>`].map((h,i)=>`<div class="pz" style="--x:${PZ[i][0]};--y:${PZ[i][1]};--r:${PZ[i][2]}">${h}</div>`).join('')+'</div><span class="vivo-ya">En línea</span>';
+$('muestras').insertAdjacentHTML('beforeend',[5,0,1,3,4].map((n,i)=>`<button type="button" aria-label="Combinación ${i+1}" aria-pressed="${!i}" data-c="${n}" style="background:linear-gradient(120deg,${PALETAS[n][2]} 50%,${PALETAS[n][3]} 50%)"></button>`).join(''));
+$('muestras').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;viste(obra,PALETAS[b.dataset.c]);$('muestras').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b))});
+viste(obra,PALETAS[5]);if(suelta)pista.classList.add('suelta');
+const alBajar=()=>{pendiente=0;const tr=(p,a,b)=>{const t=Math.max(0,Math.min(1,(p-a)/(b-a)));return t*t*(3-2*t)},R=pista.getBoundingClientRect(),p=suelta?1:Math.max(0,Math.min(1,-R.top/(R.height-innerHeight)));
+ [['--a',0,.24],['--b',.27,.46],['--c',.5,.6],['--d',.78,.88]].forEach(([n,a,b])=>obra.style.setProperty(n,tr(p,a,b).toFixed(3)));pasos.forEach((l,i)=>l.classList.toggle('on',suelta||i===Math.min(3,p<.26?0:p<.49?1:p<.76?2:3)));$('muestras').classList.toggle('on',p>.55);
+ const dir='tunegocio.cl';$('dir').textContent=p<.76?'borrador':dir.slice(0,Math.ceil(dir.length*tr(p,.76,.86)));
+ const cen=innerHeight*(innerWidth<=860?.72:.52);let mejor=-1,dm=1e9;filas.forEach((f,i)=>{const q=f.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-cen);if(d<dm){dm=d;mejor=i}});if(dm<innerHeight*.5)ponRubro(mejor)};
+let pendiente=0;const pideBajar=()=>{if(!pendiente)pendiente=requestAnimationFrame(alBajar)};addEventListener('scroll',pideBajar,{passive:true});addEventListener('resize',pideBajar);alBajar();
+camaleon();
 if(!WHATSAPP)$('go').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('go').textContent='Mensaje copiado'}catch{const r=document.createRange();r.selectNodeContents($('out'));getSelection().removeAllRanges();getSelection().addRange(r);$('go').textContent='Selecciónalo y cópialo'}setTimeout(()=>$('go').textContent='Copiar mensaje',2500)});
 }
 </script>
