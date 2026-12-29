@@ -39,6 +39,6 @@
  H.addEventListener('focusout',e=>{if(k>=0&&e.relatedTarget&&!H.contains(e.relatedTarget))cierra()});
  addEventListener('resize',mide);
  // Enlaces a esta misma página: abre la pregunta o baja al paso elegido
- const duda=()=>{const e=/^#duda-/.test(location.hash)&&document.querySelector(location.hash);if(e)e.open=true};addEventListener('hashchange',duda);duda();
+ const duda=()=>{const e=/^#duda-/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(e)e.open=true};addEventListener('hashchange',duda);duda();
  P.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;cierra();if(a.getAttribute('href')[0]!=='#')return;const q=document.querySelector(a.hash);if(q?.tagName==='DETAILS'){e.preventDefault();history.replaceState(null,'',a.hash);q.open=true;setTimeout(()=>q.scrollIntoView({behavior:quieto?'auto':'smooth'}),60);setTimeout(()=>{const y=q.getBoundingClientRect().top;if(q.open&&(y<H.offsetHeight||y>innerHeight*.6))q.scrollIntoView({behavior:quieto?'auto':'smooth'})},1300);return}
   const s=a.dataset.paso&&document.querySelector('.pista:not(.suelta)');if(s&&s.offsetHeight>innerHeight*1.3){e.preventDefault();scrollTo({top:s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)*(a.dataset.paso-.6)/4,behavior:quieto?'auto':'smooth'})}});}

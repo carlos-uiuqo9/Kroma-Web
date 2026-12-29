@@ -1,16 +1,15 @@
 # Kroma Web
 
-Página de precios de servicios web, con los planes Básico, Intermedio y Avanzado.
-
-- `index.html`: la página completa. Se abre directamente en el navegador, sin instalar nada.
-- `logo-camaleon.svg` y `favicon-camaleon.svg`: el logo y el icono. La página ya los lleva incluidos.
+Sitio de Kroma: páginas web y logos. Se abre directo en el navegador, sin instalar nada.
 
 ## Qué editar
 
-Dentro de `index.html`, busca el bloque `EDITA AQUÍ`:
+- `datos.js`: nombre, WhatsApp (con código de país, solo dígitos), redes, planes y precios.
+- `trabajos.js`: la galería, un renglón por trabajo.
+- `portada.js`: `BORRADOR`, en el bloque `EDITA AQUÍ`. Cámbialo a `false` para quitar la nota de borrador.
 
-- `MARCA`: nombre del negocio.
-- `WHATSAPP`: número con código de país, solo dígitos.
-- `REDES`: enlaces de Instagram, Facebook y TikTok.
-- `PLANES`: precios y contenido de cada plan.
-- `BORRADOR`: cámbialo a `false` para quitar la nota de borrador.
+## Seguridad
+
+- Cada página lleva una política (`Content-Security-Policy`) que solo deja correr código de este sitio. Por eso el código va en archivos `.js`: si se pega un `<script>` dentro del HTML, no va a funcionar.
+- Las letras están en `fuentes/`. No se carga nada de otros servidores.
+- Este repositorio es público. Nunca subas claves, contraseñas ni datos de clientes.
