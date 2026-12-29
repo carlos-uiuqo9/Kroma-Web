@@ -137,7 +137,7 @@ const escamas=()=>{
  const tonos=c=>[1,.9,.78].map(l=>pinta(c,l)),T=[tonos(ROSA),tonos(CELESTE),tonos(OSCURO)];
  for(let j=0;j*al<H+r*2;j++)for(let i=0;i*an<W+an;i++){const cx=i*an+(j%2?an/2:0),cy=j*al,n=Math.random();
   const fin=n<.14?2:Math.random()<lado((cx/W-.5)*5+.5)?1:0;
-  L.push({cx,cy,d:cx/W*.62+cy/H*.3+Math.random()*.08,fin,ini:n<.3?2:1-fin&1,l:Math.random()*3|0})}
+  L.push({cx,cy,d:Math.hypot(cx-W/2,cy-H/2)/Math.hypot(W/2,H/2)*.9+Math.random()*.08,fin,ini:n<.3?2:1-fin&1,l:Math.random()*3|0})}
  const CUBRE=850,RETIRA=1200;let t0=0;
  const cuadro=now=>{t0=t0||now;const t=now-t0;x.clearRect(0,0,W,H);
   if(t>=CUBRE)$('intro')?.remove();
