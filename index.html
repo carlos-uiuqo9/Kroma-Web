@@ -47,8 +47,8 @@ footer{align-items:center;border-top:1px solid var(--line);padding:24px max(5vw,
 .plans{grid-template-columns:minmax(0,1fr)}.plans{gap:18px}.plan{grid-template-rows:none;grid-row:auto}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){header{position:static}html{scroll-padding-top:12px}nav{gap:14px;font-size:15px}.logo{font-size:19px;gap:8px}.logo img{height:52px}ol{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* Entrada: el camaleón se dibuja, cambia de color y se abre en rombo */
-#intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-content:center;justify-items:center;gap:22px;cursor:pointer;animation:abre .75s 2.7s cubic-bezier(.7,0,.3,1) both}
+/* Entrada: el camaleón se dibuja, cambia de color y se retira en escamas (las escamas las dibuja escamas() al final) */
+#intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-content:center;justify-items:center;gap:22px;cursor:pointer;animation:quita .3s 7s both}
 #intro svg{width:min(400px,68vw);overflow:visible;animation:late .5s 2.2s ease-in-out}
 #intro path{stroke-width:5;stroke-dasharray:1;fill-opacity:0}
 #intro .a{animation:traza .8s ease-out both,piel .5s .6s both,rosa 1.7s .5s linear both}
@@ -61,7 +61,7 @@ footer{align-items:center;border-top:1px solid var(--line);padding:24px max(5vw,
 @keyframes cielo{0%,20%{fill:#a6e22e;stroke:#a6e22e}45%{fill:#2fd46b;stroke:#2fd46b}70%{fill:#3b7bff;stroke:#3b7bff}100%{fill:#00eeff;stroke:#00eeff}}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}}
 @keyframes late{50%{transform:scale(1.07)}}
-@keyframes abre{from{clip-path:polygon(50% -100%,200% 50%,50% 200%,-100% 50%)}to{clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%);visibility:hidden}}
+#escamas{position:fixed;inset:0;width:100%;height:100%;z-index:51;pointer-events:none}
 @keyframes quita{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#intro{animation:quita .01s 1.2s both}#intro svg,#intro b,#intro path{animation:none!important;fill-opacity:1}#intro .a{fill:#ff2768}#intro .b{fill:#00eeff}}
 </style></head><body>
@@ -122,8 +122,30 @@ const wa=t=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t);
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS[k][1]}"/></svg>`;
 document.querySelectorAll('.redes').forEach(e=>e.innerHTML=Object.keys(ICONOS).map(k=>{const n=ICONOS[k][0],u=k==='whatsapp'?(WHATSAPP&&wa('Hola, quiero información sobre una página web.')):REDES[k];
  return u?`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ico(k)}</a>`:`<span role="img" aria-label="${n}, enlace pendiente" title="${n}: falta el enlace">${ico(k)}</span>`}).join(''));
+const escamas=()=>{
+ const cv=document.createElement('canvas'),x=cv.getContext('2d'),W=innerWidth,H=innerHeight,k=Math.min(devicePixelRatio||1,1.5);
+ cv.id='escamas';cv.setAttribute('aria-hidden','true');cv.width=W*k;cv.height=H*k;x.scale(k,k);document.body.append(cv);
+ const s=Math.max(62,Math.min(116,W/11)),R=s*.73,L=[];
+ for(let j=-1;j*s/2<H+s;j++)for(let i=-1;i*s<W+s;i++){const cx=i*s+(j%2?s/2:0),cy=j*s/2;
+  L.push({cx,cy,d:(cx/W*.65+cy/H*.35)+Math.random()*.12,u:Math.max(0,Math.min(1,cx/W+(Math.random()-.5)*.35)),b:.82+Math.random()*.3})}
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),VE=[47,212,107],AM=[255,210,31],RO=[255,39,104],CE=[0,238,255];
+ const lim=t=>Math.max(0,Math.min(1,t)),sale=t=>1-(1-t)**3,entra=t=>t**2.2;
+ const CUBRE=850,RETIRA=1150;let t0=0;
+ const dibuja=(e,z,c)=>{const q=R*z,rgb=c.map(v=>Math.min(255,v*e.b)|0).join();x.save();x.translate(e.cx,e.cy);x.rotate((1-z)*.9);
+  const forma=()=>{x.beginPath();x.moveTo(0,-q);x.quadraticCurveTo(q*.56,-q*.56,q,0);x.quadraticCurveTo(q*.56,q*.56,0,q);x.quadraticCurveTo(-q*.56,q*.56,-q,0);x.quadraticCurveTo(-q*.56,-q*.56,0,-q);x.closePath()};
+  forma();x.fillStyle='rgb('+rgb+')';x.fill();
+  x.beginPath();x.moveTo(q,0);x.quadraticCurveTo(q*.56,q*.56,0,q);x.quadraticCurveTo(-q*.56,q*.56,-q,0);x.lineTo(0,q*.22);x.closePath();x.fillStyle='rgba(0,0,0,.26)';x.fill();
+  x.beginPath();x.moveTo(-q*.62,-q*.14);x.lineTo(0,-q*.72);x.lineTo(q*.2,-q*.52);x.lineTo(-q*.4,-q*.06);x.closePath();x.fillStyle='rgba(255,255,255,.24)';x.fill();
+  forma();x.lineWidth=2.5;x.strokeStyle='rgba(0,0,0,.6)';x.stroke();x.restore()};
+ const cuadro=now=>{t0=t0||now;const t=now-t0;x.clearRect(0,0,W,H);
+  if(t>=CUBRE)$('intro')?.remove();
+  for(const e of L){const a=lim((t-e.d*480)/310),b=lim((t-CUBRE-e.d*720)/340);if(!a||b>=1)continue;
+   const p=lim((t-e.d*480)/950),fin=mix(RO,CE,e.u),c=p<.45?mix(VE,AM,p/.45):mix(AM,fin,(p-.45)/.55);
+   dibuja(e,t<CUBRE?sale(a):1-entra(b),c)}
+  t<CUBRE+RETIRA?requestAnimationFrame(cuadro):cv.remove()};
+ requestAnimationFrame(cuadro)};
 $('intro').addEventListener('click',()=>$('intro').remove());
-$('intro').addEventListener('animationend',e=>{if(e.target===$('intro'))$('intro').remove()});
+$('intro').addEventListener('animationend',e=>{if(e.animationName==='late')escamas();else if(e.target===$('intro'))$('intro').remove()});
 document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=MARCA);
 $('plans').innerHTML=PLANES.map((p,i)=>`<article class="plan${i===1?' pick':''}"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.para}</p><div class="box"><span class="pay">Pago único, valor de referencia</span><div class="price">${p.precio} ${MONEDA}</div><small>Sin mensualidad obligatoria. La página es tuya.</small></div><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><p class="no"><b>Se cotiza aparte:</b> ${p.no}</p><a class="btn ${i===1?'main':'alt'}" href="#pedir" data-p="${i}">Cotizar ${p.n}</a></article>`).join('');
 if(BORRADOR)$('note').textContent='Borrador: precios y contenido de los planes por confirmar.';
