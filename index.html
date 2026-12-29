@@ -47,6 +47,10 @@ footer{align-items:center;border-top:1px solid var(--line);padding:24px max(5vw,
 .plans{grid-template-columns:minmax(0,1fr)}.plans{gap:18px}.plan{grid-template-rows:none;grid-row:auto}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){header{position:static}html{scroll-padding-top:12px}nav{gap:14px;font-size:15px}.logo{font-size:19px;gap:8px}.logo img{height:52px}ol{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Camaleón 3D de la portada; si el navegador no puede mostrarlo quedan los rombos */
+#camaleon{display:none;touch-action:pan-y;cursor:grab;border-radius:12px}#camaleon:active{cursor:grabbing}
+.con3d{background-image:none;border:0;display:grid;grid-template-columns:minmax(0,50vw) minmax(0,1fr);align-items:center;padding-right:max(2vw,calc(50vw - 660px))}.con3d #camaleon{display:block;width:100%;height:clamp(340px,40vw,540px)}
+@media(max-width:860px){.con3d{grid-template-columns:minmax(0,1fr);padding:0}.con3d #camaleon{height:min(78vw,440px);margin-bottom:20px}}
 /* Entrada: el camaleón se forma con hexágonos, que luego cubren la pantalla y se retiran desde el centro (ver entrada() en el script) */
 #intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-content:center;justify-items:center;gap:22px;cursor:pointer;animation:quita .4s 12s both}
 #intro svg{width:min(400px,68vw);overflow:visible;opacity:0}
@@ -61,6 +65,7 @@ footer{align-items:center;border-top:1px solid var(--line);padding:24px max(5vw,
 <main>
 <section class="hero" id="inicio">
 <div class="say"><h1>Tu página web, del tamaño que tu negocio necesita</h1><p>Tres planes: una página para que te encuentren, un sitio completo para explicar lo que haces o una tienda para vender en línea.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn main" href="#planes">Ver planes y precios</a><a class="btn alt" href="#pedir">Pedir mi página</a></div><div class="redes"></div></div>
+<canvas id="camaleon" tabindex="0" role="img" aria-label="Camaleón de la marca en 3D. Arrastra o usa las flechas para girarlo."></canvas>
 </section>
 <section class="band" id="planes"><h2>Planes y precios</h2><p class="lead">Cada plan suma sobre el anterior. Elige según lo que quieres que haga tu página hoy.</p><div class="plans" id="plans"></div><p class="note" id="note"></p></section>
 <section class="band dark" id="proceso"><h2>De la idea a tu página publicada</h2><ol>
@@ -148,6 +153,83 @@ const entrada=()=>{
    for(const e of L2)pon(J2,e,suave((t-CUBRE-e.d*950)/800)*(1-suave((t-RETIRA-e.d*1250)/900)))}
   requestAnimationFrame(cuadro)};
  requestAnimationFrame(cuadro)};
+/* Camaleón en 3D: figura de caras planas armada desde las vistas de lado y de frente. Se gira arrastrando. */
+const camaleon=()=>{
+ const cv=$('camaleon'),gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});if(!gl)return;
+ const ROSA=[1,.153,.408],CELESTE=[0,.933,1],NEGRO=[.075,.088,.135],V=[],MX=490,MY=376;
+ // Colores del cuerpo, dibujados de lado
+ const tx=document.createElement('canvas'),g=tx.getContext('2d');tx.width=tx.height=2048;g.scale(2048/420,2048/310);g.translate(-280,-220);
+ const css=c=>'rgb('+c.map(v=>v*255|0)+')',pol=(c,s)=>{g.beginPath();s.split(' ').forEach(q=>g.lineTo(...q.split(',')));g.closePath();g.fillStyle=css(c);g.fill()};
+ g.fillStyle=css(NEGRO);g.fillRect(280,220,420,310);
+ pol(ROSA,'280,353 295,353 340,297 370,285 398,253 441,228 443,284 510,240 595,272 652,358 646,358 613,329 576,296 510,280 427,329 427,276 398,294 373,290 343,301 310,346 332,336 348,351 374,354 394,334 396,365 419,349 404,379 386,387 314,377 336,389 398,409 438,406 448,416 448,430 398,430 328,410 280,380');
+ pol(CELESTE,'280,354 295,353 340,297 370,285 398,253 441,229 441,220 380,220 280,300');
+ pol(NEGRO,'280,360 365,361.500 392,371 389,373.500 364,365.500 280,364');
+ pol(CELESTE,'576,296 613,329 613,365 567,337 543,368 461,379');pol(ROSA,'461,379 543,368 527,390 481,402');
+ pol(ROSA,'635,380 680,414 676,471 658,426 627,401');
+ pol(CELESTE,'680,414 700,414 700,530 595,530 595,440 660,440 660,490 640,496 626,480 636,485 645,482 645,470 632,463 616,474 616,496 636,509 661,501 676,471');
+ // Triángulo: puntos [x,y,z] en las medidas del dibujo; sin color usa la textura
+ const uv=(p,c)=>c?[0,0]:[((p[3]??p[0])-280)/420,((p[4]??p[1])-220)/310];
+ const tri=(a,b,c,k)=>{const P=[a,b,c].map(p=>[(p[0]-MX)/150,(MY-p[1])/150,p[2]/150]),u=P[1].map((v,i)=>v-P[0][i]),w=P[2].map((v,i)=>v-P[0][i]);
+  let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n);if(l<1e-7)return;n=n.map(v=>v/l);
+  [a,b,c].forEach((p,i)=>V.push(...P[i],...n,...(k||[0,0,0]),...uv(p,k),k?1:0))};
+ const cara=(a,b,c,d,k)=>{tri(a,b,c,k);tri(a,c,d,k)};
+ const esp=p=>{const q=[...p];q[2]=-q[2];return q};
+ // Une secciones (cada una: puntos de arriba a abajo, solo un lado) y refleja el otro lado
+ const cuerpo=(S,tapa0,tapa1)=>{for(let i=0;i+1<S.length;i++){const A=S[i],B=S[i+1],m=A.length;
+   for(let j=0;j+1<m;j++){cara(A[j],B[j],B[j+1],A[j+1]);cara(...[A[j],B[j],B[j+1],A[j+1]].map(esp))}
+   cara(A[0],B[0],esp(B[0]),esp(A[0]));cara(A[m-1],B[m-1],esp(B[m-1]),esp(A[m-1]))}
+  [[tapa0,S[0]],[tapa1,S[S.length-1]]].forEach(([t,A])=>{if(t)for(let j=0;j+1<A.length;j++)cara(A[j],A[j+1],esp(A[j+1]),esp(A[j]))})};
+ // Cabeza
+ const cab=[[291,353,5,354,7,355,9,357,12,360,13,363,11,366,6],[302,337,6,340,11,344,20,351,26,361,30,373,25,381,8],[328,292,15,296,23,302,36,325,41,363,49,388,34,401,10],
+  [356,284,17,287,29,291,46,325,50,367,59,396,39,410,12],[395,249,5,274,30,284,53,325,54,368,65,404,43,424,12],[441,230,1,268,30,282,49,325,53,366,58,402,44,418,12]];
+ cuerpo(cab.map(s=>{const r=[],y0=s[1],y1=s[13];for(let i=1;i<15;i+=2){const y=s[i],m=Math.max(y0+1.5,Math.min(y1-1.5,y));r.push([s[0],y,s[i+1],s[0],m])}return r}),1,1);
+ // Tronco y cola: borde de afuera, borde de adentro y ancho
+ const per=[[0,.1],[.16,.5],[.5,1],[.82,.74],[1,.2]];
+ const tr=[[408,302,412,414,44],[442,289,446,424,51],[475,272,478,431,58],[510,256,512,434,61],[548,269,545,437,60],[585,282,580,436,50],[613,317,598,430,38],[646,358,615,426,25],[664,386,632,430,19],[680,414,647,439,15],[688,444,658,455,13],[694,472,665,471,12],[684,492,661,485,11.500],[672,513,656,494,11],[652,519,645,498,10.500],[635,524,636,501,10],[605,502,622,492,9.500],[606,468,622,478,9],[631,452,632,470,8],[654,465,640,474,7],[651,486,639,481,6],[635,491,634,483,5],[628,480,628,479,2]];
+ cuerpo(tr.map(([a,b,c,d,w])=>per.map(([t,z])=>{const m=Math.max(.035,Math.min(.965,t)),f=(p,q,t)=>p+(q-p)*t;return[f(a,c,t),f(b,d,t),w*z,f(a,c,m),f(b,d,m)]})),1,1);
+ // Ojos
+ [1,-1].forEach(s=>{const O=[[348,307],[373,301],[388,321],[376,345],[351,345],[340,328]],Q=[[350,319],[359.500,314.500],[368,320],[368,329.500],[359,334.500],[350,329.500]];
+  const r=(L,cx,cy,k,z,dz)=>L.map(([x,y])=>[cx+(x-364)*k,cy+(y-324)*k,s*(z+(x-364)*(dz||0))]),A=r(O,364,324,1,46),B=r(O,363,324,.93,60,.16),C=r(O,361,324.500,.62,68,.28);
+  const D=Q.map(([x,y])=>[x,y,s*(69+(x-364)*.28)]),cen=[359,324.500,s*(66.500)];
+  for(let i=0;i<6;i++){const j=(i+1)%6;cara(A[i],A[j],B[j],B[i],ROSA);cara(B[i],B[j],C[j],C[i],ROSA);cara(C[i],C[j],D[j],D[i],ROSA);tri(D[i],D[j],cen,NEGRO)}});
+ // Patas: cada articulación es [frente x,y, lado x,y, atrás x,y, centro z, grosor z]
+ const pata=(J,K,D,s,dx)=>{const R=J.map(([a,b,c,d,e,f,z,h])=>[[a+dx,b,s*z],[c+dx,d,s*(z+h+3)],[e+dx,f,s*z],[(a+e)/2+dx,(b+f)/2,s*(z-h-2)]]);
+  for(let i=0;i+1<R.length;i++)for(let k=0;k<4;k++){const n=(k+1)%4;cara(R[i][k],R[i+1][k],R[i+1][n],R[i][n],K[i][k])}
+  const F=R[R.length-1];cara(...F,K[K.length-1][0]);
+  D.forEach(([x,y,z,k1,k2])=>{const cx=(F[0][0]+F[2][0])/2,cy=(F[0][1]+F[2][1])/2,cz=(F[1][2]+F[3][2])/2,X=x+dx,Z=s*z,l=Math.hypot(X-cx,Z-cz),ux=(X-cx)/l,uz=(Z-cz)/l,w=8.500;
+   const at=[cx-ux*7,cy+2,cz-uz*7],up=[cx+ux*3,cy-7,cz+uz*3],m=[cx+ux*l*.5,cy+9,cz+uz*l*.5],i1=[m[0]-uz*w,cy+22,m[2]+ux*w],i2=[m[0]+uz*w,cy+22,m[2]-ux*w],p=[X,y,Z],b=[at[0],cy+20,at[2]];
+   const [q1,q2]=i1[2]*s>i2[2]*s?[k1,k2]:[k2,k1];
+   tri(up,m,i1,q1);tri(m,p,i1,q1);tri(up,m,i2,q2);tri(m,p,i2,q2);tri(up,i1,at,q1);tri(up,i2,at,q2);tri(i1,p,b,NEGRO);tri(i2,p,b,NEGRO);tri(i1,b,at,q1);tri(i2,b,at,q2)})};
+ const C=CELESTE,N=NEGRO,Ro=ROSA;
+ [[1,0,0],[-1,-22,-14]].forEach(([s,d1,d2])=>{
+  pata([[436,384,447,372,460,366,44,15],[466,431,484,425,500,427,88,13],[440,489,450,491,462,494,78,10]],[[N,C,N,N],[C,N,N,Ro]],[[410,515,104,C,Ro],[424,519,48,Ro,Ro],[476,520,86,N,N]],s,d1);
+  pata([[596,372,622,396,612,424,24,20],[548,427,562,429,584,440,76,14],[566,487,580,488,592,494,66,10]],[[C,N,N,N],[C,N,N,N]],[[540,516,92,C,N],[548,519,40,Ro,Ro],[606,520,74,N,N]],s,d2)});
+ // Dibujo
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p,n,c,u;uniform vec4 r;uniform vec3 e;varying vec3 N,C,U,W;vec3 G(vec3 v){v=vec3(v.x*r.x+v.z*r.y,v.y,v.z*r.x-v.x*r.y);return vec3(v.x,v.y*r.z-v.z*r.w,v.z*r.z+v.y*r.w);}void main(){vec3 q=G(p);N=G(n);C=c;U=u;W=q;float d=7.-q.z;gl_Position=vec4(q.x*e.x,(q.y+e.z)*e.y,(d-4.5)/5.*2.*d-d,d);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 N,C,U,W;uniform sampler2D t;void main(){vec3 v=normalize(vec3(0,0,7)-W),n=normalize(N);if(dot(n,v)<0.)n=-n;vec3 c=mix(texture2D(t,U.xy).rgb,C,U.z);float k=max(dot(n,normalize(vec3(-.45,.75,.65))),0.),b=max(dot(n,normalize(vec3(.9,.15,.1))),0.);float o=step(max(c.r,max(c.g,c.b)),.3);vec3 l=c*(.58+.52*k+.12*b);l+=o*vec3(.13,.155,.23)*(k*k+.55*b);gl_FragColor=vec4(l,1);}'));
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(pr));return}gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);
+ 'pncu'.split('').forEach((a,i)=>{const l=gl.getAttribLocation(pr,a);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,48,i*12)});
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tx);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
+ gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+ const ur=gl.getUniformLocation(pr,'r'),ue=gl.getUniformLocation(pr,'e'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const VUELTA=16; // segundos que tarda en dar una vuelta completa
+ let giro=.62,inc=.16,vel=1,mano=null,ve=true,antes=0,pide=0;
+ const pinta=()=>{const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(!w)return;if(cv.width!==(w*k|0)||cv.height!==(h*k|0)){cv.width=w*k;cv.height=h*k}
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const f=Math.min(4.35*w/h,6.1);gl.uniform4f(ur,Math.cos(giro),Math.sin(giro),Math.cos(inc),Math.sin(inc));gl.uniform3f(ue,f*h/w,f,0);gl.drawArrays(gl.TRIANGLES,0,V.length/12)};
+ const cuadro=t=>{pide=0;const d=antes?Math.min(t-antes,50)/1000:0;antes=t;
+  if(!mano&&!quieto&&!$('intro')&&!$('escamas')){vel+=(1-vel)*Math.min(1,d*1.5);giro+=d*vel*Math.PI*2/VUELTA;inc+=(.16-inc)*Math.min(1,d*1.5)}
+  pinta();if(ve&&!quieto)sigue();else antes=0};
+ const sigue=()=>{if(!pide)pide=requestAnimationFrame(cuadro)};
+ cv.addEventListener('pointerdown',e=>{mano=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!mano)return;const dx=e.clientX-mano[0],dy=e.clientY-mano[1];mano=[e.clientX,e.clientY];giro+=dx*.01;inc=Math.max(-.25,Math.min(.75,inc+dy*.006));vel=Math.max(-5,Math.min(5,dx*.8));sigue()});
+ ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{mano=null;sigue()}));
+ cv.addEventListener('keydown',e=>{const s={ArrowLeft:-.25,ArrowRight:.25}[e.key];if(s){e.preventDefault();giro+=s;vel=0;sigue()}});
+ new IntersectionObserver(([e])=>{ve=e.isIntersecting;if(ve)sigue()}).observe(cv);
+ addEventListener('resize',sigue);document.querySelector('.hero').classList.add('con3d');cv.ver=(a,b)=>{giro=a;inc=b;vel=0;pinta()};sigue()};
+camaleon();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)entrada();
 $('intro').addEventListener('click',()=>$('intro').remove());
 $('intro').addEventListener('animationend',e=>{if(e.target===$('intro'))$('intro').remove()});
