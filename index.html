@@ -58,6 +58,15 @@ footer{align-items:center;border-top:1px solid var(--line);padding:calc(24*var(-
 header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .redes>*{width:calc(42*var(--p));height:calc(42*var(--p))}
 @media(max-width:720px){header{flex-wrap:wrap!important;gap:2px 12px}header .redes{margin-left:auto;gap:8px}header nav{order:3;margin:0;width:100%;gap:24px!important;font-size:15px!important}}
 @media(max-width:480px){header .redes>*{width:40px;height:40px}}
+/* Comparación, rubros y lo que trae cualquier plan */
+.sub{margin:calc(56*var(--p)) 0 calc(18*var(--p))}.cmp{width:100%;border-collapse:collapse;table-layout:fixed}.cmp th,.cmp td{padding:calc(13*var(--p)) calc(14*var(--p));border-bottom:1px solid var(--line);text-align:center}.cmp th:first-child{width:40%;text-align:left;padding-left:0;font-weight:500}.cmp thead th{font-weight:700;border-bottom:2px solid var(--soft)}.cmp :is(th,td):nth-child(3){background:#1c0b13}.cmp thead th:nth-child(3){color:#ff86aa}
+.cmp :is(.si,.nop) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cmp .si::before{content:"";display:inline-block;width:calc(7*var(--p));height:calc(13*var(--p));border:solid var(--teal);border-width:0 calc(3*var(--p)) calc(3*var(--p)) 0;transform:rotate(42deg)}.cmp .nop::before{content:"";display:inline-block;width:calc(12*var(--p));height:2px;background:#5c5c5c;vertical-align:middle}
+.rubros,.todos{list-style:none;margin:calc(36*var(--p)) 0 0;padding:0;display:grid}.rubros p,.todos p{color:var(--soft);max-width:58ch}
+.rubros{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(56*var(--p))}.rubros li{border-top:1px solid var(--line);padding:calc(22*var(--p)) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(8*var(--p)) calc(20*var(--p));align-items:start}.rubros h3,.todos h3{font-size:calc(21*var(--p));line-height:1.2}.rubros p{grid-row:2}.rubros a{grid-row:1/3;grid-column:2;align-self:center;min-height:calc(44*var(--p));display:inline-flex;align-items:center;color:var(--teal);font-weight:600;white-space:nowrap}.rubros a:hover{color:#ff86aa}
+.todos{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(36*var(--p)) calc(44*var(--p))}.todos li{position:relative;padding-left:calc(42*var(--p));display:grid;gap:calc(8*var(--p));align-content:start}.todos li::before{content:"";position:absolute;left:0;top:0;width:calc(24*var(--p));height:calc(27*var(--p));background:#ff2768;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}.todos li:nth-child(even)::before{background:#00eeff}
+@media(max-width:860px){.rubros{grid-template-columns:minmax(0,1fr)}.todos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.todos{grid-template-columns:minmax(0,1fr);gap:26px}.cmp{font-size:14px;line-height:1.35}.cmp th,.cmp td{padding:12px 4px}.cmp th:first-child{width:37%;padding-right:8px}.cmp thead th{font-size:13px;letter-spacing:-.01em}.rubros li{grid-template-columns:minmax(0,1fr)}.rubros p,.rubros a{grid-row:auto;grid-column:1}.rubros a{justify-self:start}}
+@media(max-width:350px){.cmp thead th{font-size:11px}.cmp th,.cmp td{padding-inline:2px}}
 /* Entrada: el camaleón se forma con hexágonos, que luego cubren la pantalla y se retiran desde el centro (ver entrada() en el script) */
 #intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-content:center;justify-items:center;gap:22px;cursor:pointer;animation:quita .4s 12s both}
 #intro svg{width:min(400px,68vw);overflow:visible;opacity:0}
@@ -74,7 +83,34 @@ header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .
 <div class="say"><h1>Tu página web, del tamaño que tu negocio necesita</h1><p>Tres planes: una página para que te encuentren, un sitio completo para explicar lo que haces o una tienda para vender en línea.</p><div style="display:flex;gap:calc(12*var(--p));flex-wrap:wrap"><a class="btn main" href="#planes">Ver planes y precios</a><a class="btn alt" href="#pedir">Pedir mi página</a></div></div>
 <canvas id="camaleon" tabindex="0" role="button" aria-label="Camaleón de la marca en 3D. Usa las flechas para girarlo y Enter para tocarlo."></canvas>
 </section>
-<section class="band" id="planes"><h2>Planes y precios</h2><p class="lead">Cada plan suma sobre el anterior. Elige según lo que quieres que haga tu página hoy.</p><div class="plans" id="plans"></div><p class="note" id="note"></p></section>
+<section class="band" id="planes"><h2>Planes y precios</h2><p class="lead">Cada plan suma sobre el anterior. Elige según lo que quieres que haga tu página hoy.</p><div class="plans" id="plans"></div><h3 class="sub" id="comparar">Compara los planes</h3><table class="cmp"><thead><tr><th scope="col">Qué incluye</th><th scope="col">Básico</th><th scope="col">Intermedio</th><th scope="col">Avanzado</th></tr></thead><tbody>
+<tr><th scope="row">Páginas</th><td>1</td><td>Hasta 5</td><td>Hasta 5, más la tienda</td></tr>
+<tr><th scope="row">Se adapta a celular, tableta y computador</th><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td></tr>
+<tr><th scope="row">Botón de WhatsApp, mapa, horario y redes</th><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td></tr>
+<tr><th scope="row">Configuración básica para Google</th><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td></tr>
+<tr><th scope="row">Diseño con los colores y el logo de tu marca</th><td class="nop"><span>No incluido</span></td><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td></tr>
+<tr><th scope="row">Galería de fotos o trabajos</th><td class="nop"><span>No incluido</span></td><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td></tr>
+<tr><th scope="row">Formulario de contacto</th><td class="nop"><span>No incluido</span></td><td class="si"><span>Sí</span></td><td class="si"><span>Sí</span></td></tr>
+<tr><th scope="row">Tienda con carrito y pagos en línea</th><td class="nop"><span>No incluido</span></td><td class="nop"><span>No incluido</span></td><td class="si"><span>Sí</span></td></tr>
+<tr><th scope="row">Reservas o citas</th><td class="nop"><span>No incluido</span></td><td class="nop"><span>No incluido</span></td><td class="si"><span>Sí</span></td></tr>
+<tr><th scope="row">Panel para editar y ver tus visitas</th><td class="nop"><span>No incluido</span></td><td class="nop"><span>No incluido</span></td><td class="si"><span>Sí</span></td></tr>
+</tbody></table><p class="note" id="note"></p></section>
+<section class="band" id="rubros"><h2>¿Qué página le sirve a tu negocio?</h2><p class="lead">Algunas ideas según lo que haces. Si tu rubro no está, cuéntanos y vemos cuál te conviene.</p><ul class="rubros">
+<li><h3>Restaurantes y cafeterías</h3><p>Tu carta, el horario, el mapa y un botón para pedir por WhatsApp.</p><a href="#pedir" data-p="0">Plan Básico</a></li>
+<li><h3>Peluquerías, barberías y estética</h3><p>Servicios con sus precios, fotos de trabajos y, si quieres, reserva de hora en línea.</p><a href="#pedir" data-p="2">Plan Avanzado</a></li>
+<li><h3>Talleres, gasfitería y construcción</h3><p>Qué trabajos haces, en qué comunas atiendes y fotos de antes y después.</p><a href="#pedir" data-p="1">Plan Intermedio</a></li>
+<li><h3>Profesionales independientes</h3><p>Tu experiencia, tus servicios y un formulario para que te contacten con su consulta.</p><a href="#pedir" data-p="1">Plan Intermedio</a></li>
+<li><h3>Tiendas y emprendimientos</h3><p>Catálogo con fotos y precios, carrito y pago en línea, sin responder cada mensaje a mano.</p><a href="#pedir" data-p="2">Plan Avanzado</a></li>
+<li><h3>Negocios que recién parten</h3><p>Una página simple para tener presencia propia y un enlace que compartir en tus redes.</p><a href="#pedir" data-p="0">Plan Básico</a></li>
+</ul></section>
+<section class="band" id="incluye"><h2>Lo que trae cualquier plan</h2><p class="lead">Desde el Básico hasta el Avanzado, estos seis puntos van siempre.</p><ul class="todos">
+<li><h3>Se ve bien en el celular</h3><p>Mucha gente te va a visitar desde el teléfono, así que revisamos el diseño ahí y también en computador.</p></li>
+<li><h3>Conexión segura</h3><p>Tu página usa https, el candado del navegador, para que los datos viajen protegidos y no aparezca el aviso de «sitio no seguro».</p></li>
+<li><h3>Lista para Google</h3><p>Dejamos el título, la descripción y la configuración básica. Eso ayuda a que te encuentren, aunque nadie puede prometerte el primer lugar.</p></li>
+<li><h3>Te escriben directo</h3><p>El botón de WhatsApp abre la conversación contigo. El cliente no tiene que guardar tu número.</p></li>
+<li><h3>Carga rápida</h3><p>Las fotos se preparan con el peso justo, para que la página abra bien también con datos móviles.</p></li>
+<li><h3>Es tuya</h3><p>Pagas una vez y la página queda a tu nombre, sin mensualidad obligatoria.</p></li>
+</ul></section>
 <section class="band dark" id="proceso"><h2>De la idea a tu página publicada</h2><ol>
 <li><h3>Eliges el plan</h3><p>Nos cuentas qué hace tu negocio y qué quieres lograr con la página.</p></li>
 <li><h3>Envías tu material</h3><p>Logo, textos, fotos y datos de contacto.</p></li>
@@ -84,7 +120,13 @@ header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .
 <details open><summary>¿Qué plan me conviene?</summary><p>Básico si solo necesitas que te encuentren y te escriban. Intermedio si tienes varios servicios que explicar o trabajos que mostrar. Avanzado si quieres cobrar o recibir reservas desde la página.</p></details>
 <details><summary>Ya uso Instagram o Facebook, ¿para qué una página?</summary><p>Las redes atraen gente, pero los datos importantes se pierden entre publicaciones. En la página, tus servicios, horario y contacto están siempre en el mismo lugar.</p></details>
 <details><summary>¿Qué tengo que preparar?</summary><p>Tu logo si lo tienes, fotos, la lista de servicios o productos y tus datos de contacto. Para una tienda, también los precios de cada producto.</p></details>
-<details><summary>¿Se verá bien en el celular?</summary><p>Sí. Los tres planes se adaptan a celular, tableta y computadora.</p></details></div></section>
+<details><summary>¿Se verá bien en el celular?</summary><p>Sí. Los tres planes se adaptan a celular, tableta y computadora.</p></details>
+<details><summary>¿Cuánto demora?</summary><p>Depende del plan y de qué tan pronto tengas listos los textos y las fotos. Antes de empezar te damos una fecha de entrega.</p></details>
+<details><summary>¿Puedo partir con el Básico y crecer después?</summary><p>Sí. Cada plan suma sobre el anterior, así que más adelante puedes agregar páginas, una tienda o reservas sin partir de cero.</p></details>
+<details><summary>¿Qué es el dominio y quién lo paga?</summary><p>Es la dirección de tu página, por ejemplo tunegocio.cl. Se contrata aparte, a tu nombre, y se renueva cada cierto tiempo con la empresa que lo registra. Te ayudamos a elegirlo y a conectarlo.</p></details>
+<details><summary>¿Qué es una ronda de cambios?</summary><p>Ves la página, juntas todo lo que quieres ajustar en una sola lista y lo corregimos. Eso es una ronda.</p></details>
+<details><summary>¿Y si necesito cambios después de publicada?</summary><p>Puedes pedirlos cuando quieras y se cotizan según lo que necesites. Con el plan Avanzado, además, puedes editar tu contenido tú mismo desde el panel.</p></details>
+<details><summary>¿Por qué el precio es un rango?</summary><p>Porque dos negocios con el mismo plan pueden necesitar cosas distintas. Con tu pedido te confirmamos el valor final antes de empezar, sin sorpresas.</p></details></div></section>
 <section class="band dark ask" id="pedir"><div><h2>Pide tu página</h2><form id="f">
 <label>Tu nombre<input id="nombre" autocomplete="name"></label>
 <label>Tu negocio<input id="negocio" autocomplete="organization"></label>
@@ -398,7 +440,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ayuda').hidden){ayuda(fa
 $('duda-ok').addEventListener('click',async()=>{const d=$('duda').value.trim();if(!d){$('duda').focus();return}
  const t='Hola, tengo una duda: '+d;if(WHATSAPP){const l=document.createElement('a');l.href=wa(t);l.target='_blank';l.rel='noopener';document.body.append(l);l.click();l.remove();return}
  try{await navigator.clipboard.writeText(t);$('duda-ok').textContent='Pregunta copiada'}catch{$('duda').select();$('duda-ok').textContent='Selecciónala y cópiala'}setTimeout(()=>$('duda-ok').textContent='Copiar pregunta',2500)});
-$('plans').addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){$('plan').selectedIndex=+a.dataset.p;$('plan').dispatchEvent(new Event('input',{bubbles:true}))}});
+['plans','rubros'].forEach(q=>$(q).addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){$('plan').selectedIndex=+a.dataset.p;$('plan').dispatchEvent(new Event('input',{bubbles:true}))}}));
 if(!WHATSAPP)$('go').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('go').textContent='Mensaje copiado'}catch{const r=document.createRange();r.selectNodeContents($('out'));getSelection().removeAllRanges();getSelection().addRange(r);$('go').textContent='Selecciónalo y cópialo'}setTimeout(()=>$('go').textContent='Copiar mensaje',2500)});
 }
 </script>
