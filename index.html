@@ -65,7 +65,7 @@ footer{align-items:center;border-top:1px solid var(--line);padding:24px max(5vw,
 <main>
 <section class="hero" id="inicio">
 <div class="say"><h1>Tu página web, del tamaño que tu negocio necesita</h1><p>Tres planes: una página para que te encuentren, un sitio completo para explicar lo que haces o una tienda para vender en línea.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn main" href="#planes">Ver planes y precios</a><a class="btn alt" href="#pedir">Pedir mi página</a></div><div class="redes"></div></div>
-<canvas id="camaleon" tabindex="0" role="img" aria-label="Camaleón de la marca en 3D. Arrastra o usa las flechas para girarlo."></canvas>
+<canvas id="camaleon" tabindex="0" role="button" aria-label="Camaleón de la marca en 3D. Usa las flechas para girarlo y Enter para tocarlo."></canvas>
 </section>
 <section class="band" id="planes"><h2>Planes y precios</h2><p class="lead">Cada plan suma sobre el anterior. Elige según lo que quieres que haga tu página hoy.</p><div class="plans" id="plans"></div><p class="note" id="note"></p></section>
 <section class="band dark" id="proceso"><h2>De la idea a tu página publicada</h2><ol>
@@ -171,9 +171,11 @@ const camaleon=()=>{
  const uv=(p,c)=>c?[0,0]:[((p[3]??p[0])-280)/420,((p[4]??p[1])-220)/310];
  const tri=(a,b,c,k)=>{const P=[a,b,c].map(p=>[(p[0]-MX)/150,(MY-p[1])/150,p[2]/150]),u=P[1].map((v,i)=>v-P[0][i]),w=P[2].map((v,i)=>v-P[0][i]);
   let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n);if(l<1e-7)return;n=n.map(v=>v/l);
-  [a,b,c].forEach((p,i)=>V.push(...P[i],...n,...(k||[0,0,0]),...uv(p,k),k?1:0,p.o||0))};
+  [a,b,c].forEach((p,i)=>V.push(...P[i],...n,...(k||[0,0,0]),...uv(p,k),k?1:0,p.o||0,p.g||0,p.w||0))};
  const cara=(a,b,c,d,k)=>{tri(a,b,c,k);tri(a,c,d,k)};
- const esp=p=>{const q=[...p];q[2]=-q[2];return q};
+ const esp=p=>{const q=[...p];q[2]=-q[2];q.g=p.g;q.w=p.w;return q};
+ // Marca un punto: parte 1 a 4 = patas, 5 = cola, 6 = hexágonos del mareo; w = cuánto se mueve (0 a 1)
+ const marca=(p,g,w)=>{p.g=g;p.w=w;return p};
  // Une secciones (cada una: puntos de arriba a abajo, solo un lado) y refleja el otro lado
  const cuerpo=(S,tapa0,tapa1)=>{for(let i=0;i+1<S.length;i++){const A=S[i],B=S[i+1],m=A.length;
    for(let j=0;j+1<m;j++){cara(A[j],B[j],B[j+1],A[j+1]);cara(...[A[j],B[j],B[j+1],A[j+1]].map(esp))}
@@ -186,37 +188,54 @@ const camaleon=()=>{
  // Tronco y cola: borde de afuera, borde de adentro y ancho
  const per=[[0,.1],[.16,.5],[.5,1],[.82,.74],[1,.2]];
  const tr=[[408,302,412,414,44],[442,289,446,424,51],[475,272,478,431,58],[510,256,512,434,61],[548,269,545,437,60],[585,282,580,436,50],[613,317,598,430,38],[646,358,615,426,25],[664,386,632,430,19],[680,414,647,439,15],[688,444,658,455,13],[694,472,665,471,12],[684,492,661,485,11.500],[672,513,656,494,11],[652,519,645,498,10.500],[635,524,636,501,10],[605,502,622,492,9.500],[606,468,622,478,9],[631,452,632,470,8],[654,465,640,474,7],[651,486,639,481,6],[635,491,634,483,5],[628,480,628,479,2]];
- cuerpo(tr.map(([a,b,c,d,w])=>per.map(([t,z])=>{const m=Math.max(.035,Math.min(.965,t)),f=(p,q,t)=>p+(q-p)*t;return[f(a,c,t),f(b,d,t),w*z,f(a,c,m),f(b,d,m)]})),1,1);
+ cuerpo(tr.map(([a,b,c,d,w],i)=>per.map(([t,z])=>{const m=Math.max(.035,Math.min(.965,t)),f=(p,q,t)=>p+(q-p)*t;return[f(a,c,t),f(b,d,t),w*z,f(a,c,m),f(b,d,m)]}).map(p=>i>7?marca(p,5,(i-7)/15):p)),1,1);
  // Ojos
  [1,-1].forEach(s=>{const O=[[348,307],[373,301],[388,321],[376,345],[351,345],[340,328]],Q=[[350,319],[359.500,314.500],[368,320],[368,329.500],[359,334.500],[350,329.500]];
   const r=(L,cx,cy,k,z,dz)=>L.map(([x,y])=>[cx+(x-364)*k,cy+(y-324)*k,s*(z+(x-364)*(dz||0))]).map(p=>{if(dz)p.o=s;return p}),A=r(O,364,324,1,46),B=r(O,363,324,.93,60,.16),C=r(O,361,324.500,.62,68,.28);
-  const D=Q.map(([x,y])=>Object.assign([x,y,s*(69+(x-364)*.28)],{o:s})),cen=Object.assign([359,324.500,s*66.500],{o:s});
+  const D=Q.map(([x,y])=>Object.assign([x,y,s*(69+(x-364)*.28)],{o:s*2})),cen=Object.assign([359,324.500,s*66.500],{o:s*2});
   for(let i=0;i<6;i++){const j=(i+1)%6;cara(A[i],A[j],B[j],B[i],ROSA);cara(B[i],B[j],C[j],C[i],ROSA);cara(C[i],C[j],D[j],D[i],ROSA);tri(D[i],D[j],cen,NEGRO)}});
  // Patas: cada articulación es [frente x,y, lado x,y, atrás x,y, centro z, grosor z]
- const pata=(J,K,D,s,dx)=>{const R=J.map(([a,b,c,d,e,f,z,h])=>[[a+dx,b,s*z],[c+dx,d,s*(z+h+3)],[e+dx,f,s*z],[(a+e)/2+dx,(b+f)/2,s*(z-h-2)]]);
+ const pata=(J,K,D,s,dx,g)=>{const R=J.map(([a,b,c,d,e,f,z,h],i)=>[[a+dx,b,s*z],[c+dx,d,s*(z+h+3)],[e+dx,f,s*z],[(a+e)/2+dx,(b+f)/2,s*(z-h-2)]].map(p=>marca(p,g,[0,.55,1][i])));
   for(let i=0;i+1<R.length;i++)for(let k=0;k<4;k++){const n=(k+1)%4;cara(R[i][k],R[i+1][k],R[i+1][n],R[i][n],K[i][k])}
   const F=R[R.length-1];cara(...F,K[K.length-1][0]);
   D.forEach(([x,y,z,k1,k2])=>{const cx=(F[0][0]+F[2][0])/2,cy=(F[0][1]+F[2][1])/2,cz=(F[1][2]+F[3][2])/2,X=x+dx,Z=s*z,l=Math.hypot(X-cx,Z-cz),ux=(X-cx)/l,uz=(Z-cz)/l,w=8.500;
-   const at=[cx-ux*7,cy+2,cz-uz*7],up=[cx+ux*3,cy-7,cz+uz*3],m=[cx+ux*l*.5,cy+9,cz+uz*l*.5],i1=[m[0]-uz*w,cy+22,m[2]+ux*w],i2=[m[0]+uz*w,cy+22,m[2]-ux*w],p=[X,y,Z],b=[at[0],cy+20,at[2]];
+   const at=[cx-ux*7,cy+2,cz-uz*7],up=[cx+ux*3,cy-7,cz+uz*3],m=[cx+ux*l*.5,cy+9,cz+uz*l*.5],i1=[m[0]-uz*w,cy+22,m[2]+ux*w],i2=[m[0]+uz*w,cy+22,m[2]-ux*w],p=[X,y,Z],b=[at[0],cy+20,at[2]];[at,up,m,i1,i2,p,b].forEach(v=>marca(v,g,1));
    const [q1,q2]=i1[2]*s>i2[2]*s?[k1,k2]:[k2,k1];
    tri(up,m,i1,q1);tri(m,p,i1,q1);tri(up,m,i2,q2);tri(m,p,i2,q2);tri(up,i1,at,q1);tri(up,i2,at,q2);tri(i1,p,b,NEGRO);tri(i2,p,b,NEGRO);tri(i1,b,at,q1);tri(i2,b,at,q2)})};
  const C=CELESTE,N=NEGRO,Ro=ROSA;
  [[1,0,0],[-1,-22,-14]].forEach(([s,d1,d2])=>{
-  pata([[436,384,447,372,460,366,44,15],[466,431,484,425,500,427,88,13],[440,489,450,491,462,494,78,10]],[[N,C,N,N],[C,N,N,Ro]],[[410,515,104,C,Ro],[424,519,48,Ro,Ro],[476,520,86,N,N]],s,d1);
-  pata([[596,372,622,396,612,424,24,20],[548,427,562,429,584,440,76,14],[566,487,580,488,592,494,66,10]],[[C,N,N,N],[C,N,N,N]],[[540,516,92,C,N],[548,519,40,Ro,Ro],[606,520,74,N,N]],s,d2)});
+  pata([[436,384,447,372,460,366,44,15],[466,431,484,425,500,427,88,13],[440,489,450,491,462,494,78,10]],[[N,C,N,N],[C,N,N,Ro]],[[410,515,104,C,Ro],[424,519,48,Ro,Ro],[476,520,86,N,N]],s,d1,s>0?1:3);
+  pata([[596,372,622,396,612,424,24,20],[548,427,562,429,584,440,76,14],[566,487,580,488,592,494,66,10]],[[C,N,N,N],[C,N,N,N]],[[540,516,92,C,N],[548,519,40,Ro,Ro],[606,520,74,N,N]],s,d2,s>0?2:4)});
+ // Hexágonos que dan vueltas sobre la cabeza cuando se marea
+ const FIGURA=V.length/15;
+ for(let i=0;i<6;i++){const a=i*Math.PI/3,cx=396+82*Math.cos(a),cz=82*Math.sin(a),q=i%3===2?11:14,k=i%2?CELESTE:ROSA,A=[],B=[];
+  for(let j=0;j<6;j++){const b=j*Math.PI/3,x=cx+q*Math.cos(b)*-Math.sin(a),z=cz+q*Math.cos(b)*Math.cos(a),y=238+q*Math.sin(b),ex=3*Math.cos(a),ez=3*Math.sin(a);A.push(marca([x+ex,y,z+ez],6,0));B.push(marca([x-ex,y,z-ez],6,0))}
+  for(let j=0;j<6;j++){const n=(j+1)%6;cara(A[j],A[n],B[n],B[j],k);if(j>0&&j<5){tri(A[0],A[j],A[n],k);tri(B[0],B[j],B[n],k)}}}
  // Dibujo
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
- gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p,n,c,u;attribute float o;uniform mat3 A,B;uniform vec4 r;uniform vec3 e;varying vec3 N,C,U,W;vec3 G(vec3 v){v=vec3(v.x*r.x+v.z*r.y,v.y,v.z*r.x-v.x*r.y);return vec3(v.x,v.y*r.z-v.z*r.w,v.z*r.z+v.y*r.w);}void main(){vec3 a=p,m=n,h=vec3(-.84,.34667,.29333*o);if(o>.5){a=h+A*(p-h);m=A*n;}else if(o<-.5){a=h+B*(p-h);m=B*n;}vec3 q=G(a);N=G(m);C=c;U=u;W=q;float d=7.-q.z;gl_Position=vec4(q.x*e.x,(q.y+e.z)*e.y,(d-4.5)/5.*2.*d-d,d);}'));
- gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 N,C,U,W;uniform sampler2D t;void main(){vec3 v=normalize(vec3(0,0,7)-W),n=normalize(N);if(dot(n,v)<0.)n=-n;vec3 c=mix(texture2D(t,U.xy).rgb,C,U.z);float k=max(dot(n,normalize(vec3(-.45,.75,.65))),0.),b=max(dot(n,normalize(vec3(.9,.15,.1))),0.);float o=step(max(c.r,max(c.g,c.b)),.3);vec3 l=c*(.58+.52*k+.12*b);l+=o*vec3(.13,.155,.23)*(k*k+.55*b);gl_FragColor=vec4(l,1);}'));
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,`attribute vec3 p,n,c,u;attribute float o;attribute vec2 g;uniform mat3 A,B;uniform vec3 L[4],m;uniform vec4 T;varying float I;uniform vec4 r;uniform vec3 e;varying vec3 N,C,U,W;vec3 G(vec3 v){v=vec3(v.x*r.x+v.z*r.y,v.y,v.z*r.x-v.x*r.y);return vec3(v.x,v.y*r.z-v.z*r.w,v.z*r.z+v.y*r.w);}void main(){vec3 a=p,s=n;I=step(.5,abs(o));if(abs(o)>1.5)a.y=mix(a.y,.3433+(a.y-.3433)*.16,T.x);
+if(g.x>5.5){float c=cos(T.w),d=sin(T.w);a.x+=.6267;a.xz=vec2(a.x*c-a.z*d,a.x*d+a.z*c);a.x-=.6267;a.y+=.05*sin(T.w*2.+a.x*6.);}
+else if(g.x>4.5){float w=max(0.,(g.y-.4)/.6),r=T.z*w,c=cos(r),d=sin(r);vec2 e=vec2(.947,-.687);a.xy=e+mat2(c,d,-d,c)*(a.xy-e);r=T.y*g.y;c=cos(r);d=sin(r);a.x-=1.;a.xz=vec2(a.x*c-a.z*d,a.x*d+a.z*c);a.x+=1.;s.xz=vec2(s.x*c-s.z*d,s.x*d+s.z*c);}
+else if(g.x>.5)a+=L[int(g.x-.5)]*g.y;
+vec3 h=vec3(-.84,.34667,.29333*sign(o));if(o>.5){a=h+A*(a-h);s=A*n;}else if(o<-.5){a=h+B*(a-h);s=B*n;}if(g.x<.5||g.x>4.5)a+=m;else a+=m*(1.-g.y);vec3 q=G(a);N=G(s);float R=cos(e.z),S=sin(e.z);q.y+=.95;q.xy=vec2(q.x*R-q.y*S,q.x*S+q.y*R);q.y-=.95;C=c;U=u;W=q;float d=7.-q.z;gl_Position=vec4(q.x*e.x,q.y*e.y,(d-4.5)/5.*2.*d-d,d);}`));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 N,C,U,W;varying float I;uniform sampler2D t;uniform vec2 H;
+float azar(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*437.58);}
+void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*.5,b=mod(f-r*.5,r)-r*.5,c=dot(a,a)<dot(b,b)?a:b;if(azar(mod(floor((f-c)*2.+.5),97.))<H.x*1.5-.5*I)discard;}vec3 v=normalize(vec3(0,0,7)-W),n=normalize(N);if(dot(n,v)<0.)n=-n;vec3 c=mix(texture2D(t,U.xy).rgb,C,U.z);float k=max(dot(n,normalize(vec3(-.45,.75,.65))),0.),b=max(dot(n,normalize(vec3(.9,.15,.1))),0.);float o=step(max(c.r,max(c.g,c.b)),.3);vec3 l=c*(.58+.52*k+.12*b);l+=o*vec3(.13,.155,.23)*(k*k+.55*b);gl_FragColor=vec4(l,1);}`));
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(pr));return}gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);
- 'pncuo'.split('').forEach((a,i)=>{const l=gl.getAttribLocation(pr,a);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,i<4?3:1,gl.FLOAT,false,52,i*12)});
+ 'pncuog'.split('').forEach((a,i)=>{const l=gl.getAttribLocation(pr,a);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,[3,3,3,3,1,2][i],gl.FLOAT,false,60,[0,12,24,36,48,52][i])});
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tx);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
- const ur=gl.getUniformLocation(pr,'r'),ue=gl.getUniformLocation(pr,'e'),uo=['A','B'].map(n=>gl.getUniformLocation(pr,n)),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const ur=gl.getUniformLocation(pr,'r'),ue=gl.getUniformLocation(pr,'e'),uo=['A','B'].map(n=>gl.getUniformLocation(pr,n)),[uL,um,uT,uH]=['L','m','T','H'].map(n=>gl.getUniformLocation(pr,n)),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const VUELTA=16; // segundos que tarda en dar una vuelta completa
  let giro=.62,inc=.16,vel=1,mano=null,raton=null,visto=-1e9,ve=true,antes=0,pide=0;
+ // Reacciones: cambia estos números a gusto
+ const VUELTAS=2;       // vueltas seguidas que hay que darle para que se maree
+ const MAREO=4500;      // milisegundos que dura mareado
+ const TOQUES=5;        // toques seguidos para que se vuelva invisible
+ const INVISIBLE=3500;  // milisegundos que se queda invisible
+ let reloj=0,paso=0,andar=0,cierra=0,parpadeo=2,apretado=false,cerrado=-1e9,movido=0,giros=0,mareo=0,finMareo=0,rueda=0,toques=[],oculto=-1e9,nada=0,suelto=-1e9;
  const ATENTO=4000; // milisegundos que sigue mirando después del último movimiento del mouse
  const TOPE=.8,mira=[[0,0],[0,0]];
  // Cuánto debe girar cada ojo para apuntar al mouse
@@ -227,21 +246,43 @@ const camaleon=()=>{
   return[-s*my/l*a,s*vx/l*a]};
  const matriz=([x,y])=>{const a=Math.hypot(x,y);if(a<1e-4)return[1,0,0,0,1,0,0,0,1];x/=a;y/=a;const c=Math.cos(a),s=Math.sin(a),t=1-c;return[c+x*x*t,x*y*t,-y*s,x*y*t,c+y*y*t,x*s,y*s,-x*s,c]};
  const pinta=()=>{const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(!w)return;if(cv.width!==(w*k|0)||cv.height!==(h*k|0)){cv.width=w*k;cv.height=h*k}
-  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const f=Math.min(4.35*w/h,6.1);uo.forEach((u,i)=>gl.uniformMatrix3fv(u,false,matriz(mira[i])));gl.uniform4f(ur,Math.cos(giro),Math.sin(giro),Math.cos(inc),Math.sin(inc));gl.uniform3f(ue,f*h/w,f,0);gl.drawArrays(gl.TRIANGLES,0,V.length/13)};
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const f=Math.min(4.35*w/h,6.1);uo.forEach((u,i)=>gl.uniformMatrix3fv(u,false,matriz(mira[i])));gl.uniform4f(ur,Math.cos(giro),Math.sin(giro),Math.cos(inc),Math.sin(inc));gl.uniform3f(ue,f*h/w,f,mareo*.1*Math.sin(reloj*4.2));
+  const vivo=quieto?0:1,sube=[0,Math.PI,Math.PI,0].flatMap(q=>[andar*.15*Math.sin(paso+q),andar*.15*Math.max(0,Math.cos(paso+q)),0]);
+  gl.uniform3fv(uL,sube);gl.uniform3f(um,vivo*.035*Math.sin(reloj*1.4),vivo*(.012*Math.sin(reloj*2.1)+andar*.018*Math.sin(paso*2)),mareo*.05*Math.sin(reloj*3.1));
+  gl.uniform4f(uT,cierra,vivo*(.42*Math.sin(reloj*1.5)+mareo*.3*Math.sin(reloj*6)),vivo*.3*Math.sin(reloj*.9),rueda);gl.uniform2f(uH,nada,9*k);
+  gl.drawArrays(gl.TRIANGLES,0,mareo>.02?V.length/15:FIGURA)};
  const cuadro=t=>{pide=0;const d=antes?Math.min(t-antes,50)/1000:0;antes=t;
-  const fuera=!$('intro')&&!$('escamas'),R=cv.getBoundingClientRect(),atento=raton&&fuera&&t-visto<ATENTO,f=Math.min(4.35*R.width/R.height,6.1);
-  if(!mano&&!quieto&&fuera){inc+=(.16-inc)*Math.min(1,d*1.5);
-   if(atento){ // se acomoda para que se le vean los ojos y mira hacia el lado del mouse
+  const fuera=!$('intro')&&!$('escamas'),R=cv.getBoundingClientRect(),mareado=mareo>0&&t<finMareo,escondido=t-oculto<INVISIBLE,atento=raton&&fuera&&!mareado&&!escondido&&t-visto<ATENTO,f=Math.min(4.35*R.width/R.height,6.1);
+  const antesG=giro;reloj+=d;
+  if(!mano&&!quieto&&fuera&&nada<.05){inc+=(.16-inc)*Math.min(1,d*1.5);
+   if(mareado){ // tambalea de cara a la persona
+    const v=Math.PI*2,q=1+.35*Math.sin(reloj*1.7),dif=((q-giro)%v+v*1.5)%v-Math.PI;giro+=dif*(1-Math.exp(-d*2.2));vel=0}
+   else if(atento&&t-suelto>1200){ // se acomoda para que se le vean los ojos y mira hacia el lado del mouse
     const lado=Math.max(-1,Math.min(1,(raton[0]-R.left-R.width/2)/(R.width*.7))),q=1.57+lado*.95,v=Math.PI*2,dif=((q-giro)%v+v*1.5)%v-Math.PI;giro+=dif*(1-Math.exp(-d*2.6));vel=0}
    else{vel+=(1-vel)*Math.min(1,d*1.5);giro+=d*vel*Math.PI*2/VUELTA}}
-  mira.forEach((m,i)=>{const q=atento?apunta(i?-1:1,f*R.height/R.width,f,R):[0,0],k=quieto?1:1-Math.exp(-d*9);m[0]+=(q[0]-m[0])*k;m[1]+=(q[1]-m[1])*k});
-  pinta();if(ve&&!quieto)sigue();else antes=0};
+  // Patas: camina mientras el cuerpo gira
+  const rapido=d?Math.abs(giro-antesG)/d:0;andar+=((quieto||mano?0:mareado?.6:rapido>.12?1:0)-andar)*Math.min(1,d*4);paso+=d*(mareado?9:Math.min(9,4+rapido*3));
+  // Mareo
+  if(!mano)giros=Math.max(0,giros-d*.8);
+  if(!quieto&&giros>VUELTAS*Math.PI*2&&!escondido){giros=0;finMareo=t+MAREO;mareo=Math.max(mareo,.01)}
+  mareo+=((t<finMareo?1:0)-mareo)*Math.min(1,d*3);if(mareo<.005&&t>finMareo)mareo=0;rueda+=d*4;
+  // Ojos: se cierran al tocarlo y a veces parpadea
+  parpadeo-=d;if(parpadeo<-.13)parpadeo=2.5+Math.random()*4;
+  const cerrar=apretado||t-cerrado<650||(parpadeo<0&&!quieto&&!mareado);cierra+=((cerrar?1:0)-cierra)*(1-Math.exp(-d*24));
+  // Invisible
+  nada+=((escondido?1:-1)*d/1.1);nada=Math.max(0,Math.min(1,nada));
+  mira.forEach((m,i)=>{const q=mareo>.1?[.62*mareo*Math.cos(reloj*7+i*2),.62*mareo*Math.sin(reloj*7+i*2)]:atento?apunta(i?-1:1,f*R.height/R.width,f,R):[0,0],k=quieto?1:1-Math.exp(-d*9);m[0]+=(q[0]-m[0])*k;m[1]+=(q[1]-m[1])*k});
+  pinta();if(ve&&(!quieto||nada>0||escondido||apretado||cierra>.01||t-cerrado<700))sigue();else antes=0};
  const sigue=()=>{if(!pide)pide=requestAnimationFrame(cuadro)};
 ['pointermove','pointerdown'].forEach(n=>addEventListener(n,e=>{raton=[e.clientX,e.clientY];visto=performance.now();if(ve)sigue()},{passive:true}));
- cv.addEventListener('pointerdown',e=>{mano=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
- cv.addEventListener('pointermove',e=>{if(!mano)return;const dx=e.clientX-mano[0],dy=e.clientY-mano[1];mano=[e.clientX,e.clientY];giro+=dx*.01;inc=Math.max(-.25,Math.min(.75,inc+dy*.006));vel=Math.max(-5,Math.min(5,dx*.8));sigue()});
- ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{mano=null;sigue()}));
- cv.addEventListener('keydown',e=>{const s={ArrowLeft:-.25,ArrowRight:.25}[e.key];if(s){e.preventDefault();giro+=s;vel=0;sigue()}});
+ // ¿El punto está sobre el camaleón?
+ const encima=e=>{const R=cv.getBoundingClientRect(),k=cv.width/R.width,p=new Uint8Array(4);pinta();gl.readPixels((e.clientX-R.left)*k,cv.height-(e.clientY-R.top)*k,1,1,gl.RGBA,gl.UNSIGNED_BYTE,p);return p[3]>0};
+ const toca=()=>{const t=performance.now();if(t-oculto<INVISIBLE){oculto=-1e9;return}cerrado=t;toques=toques.filter(q=>t-q<3000).concat(t);if(toques.length>=TOQUES){toques=[];oculto=t+250;finMareo=0}sigue()};
+ cv.addEventListener('pointerdown',e=>{mano=[e.clientX,e.clientY];movido=0;apretado=encima(e);cv.setPointerCapture(e.pointerId);sigue()});
+ cv.addEventListener('pointermove',e=>{if(!mano)return;const dx=e.clientX-mano[0],dy=e.clientY-mano[1];movido+=Math.hypot(dx,dy);mano=[e.clientX,e.clientY];if(movido<6)return;apretado=false;giro+=dx*.01;giros+=Math.abs(dx*.01);inc=Math.max(-.25,Math.min(.75,inc+dy*.006));vel=Math.max(-5,Math.min(5,dx*.8));sigue()});
+ cv.addEventListener('pointerup',()=>{if(mano&&movido<6){if(apretado||nada>0)toca()}else suelto=performance.now();mano=null;apretado=false;sigue()});
+ cv.addEventListener('pointercancel',()=>{mano=null;apretado=false;sigue()});
+ cv.addEventListener('keydown',e=>{const s={ArrowLeft:-.25,ArrowRight:.25}[e.key];if(s){e.preventDefault();giro+=s;vel=0;sigue()}else if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();toca()}});
  new IntersectionObserver(([e])=>{ve=e.isIntersecting;if(ve)sigue()}).observe(cv);
  addEventListener('resize',sigue);document.querySelector('.hero').classList.add('con3d');sigue()};
 camaleon();
