@@ -1,0 +1,26 @@
+/* Iconos de redes: cada uno se vuelve un hexágono con el color de su red y hace su propio gesto */
+.redes.redes>*{position:relative;isolation:isolate;transition:border-color .25s,background .25s;text-decoration:none}
+.redes>*::before{content:"";position:absolute;inset:-3px;z-index:-1;background:var(--m);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);transform:scale(0) rotate(-120deg);transition:transform .5s cubic-bezier(.3,1.45,.5,1)}
+.redes>*::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;pointer-events:none}
+.redes>:nth-child(1){--m:linear-gradient(35deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5)}
+.redes>:nth-child(2){--m:#1877f2}
+.redes>:nth-child(3){--m:linear-gradient(115deg,#00c8c0 0 26%,#17171b 27% 73%,#ff0050 74%)}
+.redes>:nth-child(4){--m:#1da851}
+.redes.redes>.vivo,.redes.redes>:focus-visible{border-color:transparent;background:none}.redes>.vivo::before,.redes>:focus-visible::before{transform:none}
+.redes.redes>.vivo svg{fill:#fff}
+@media(hover:hover){.redes.redes>:hover{border-color:transparent;background:none}.redes>:hover::before{transform:none}.redes.redes>:hover svg{fill:#fff}}
+/* Instagram saca una foto */
+.redes>.vivo:nth-child(1) svg{animation:foto .8s .15s both}.redes>.vivo:nth-child(1)::after{background:radial-gradient(#fff,#fff0 70%);animation:flash .8s .15s both}
+@keyframes foto{0%{transform:none}30%{transform:scale(.72)}48%{transform:scale(1.22)}70%{transform:scale(.95)}to{transform:none}}
+@keyframes flash{0%,28%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+/* Facebook sale por arriba y vuelve desde abajo */
+.redes>.vivo:nth-child(2){overflow:clip;overflow-clip-margin:4px}.redes>.vivo:nth-child(2) svg{animation:sube .75s .15s both cubic-bezier(.5,0,.3,1)}
+@keyframes sube{0%{transform:none}25%{transform:translateY(12%) rotate(8deg)}50%{transform:translateY(-190%) rotate(-10deg)}50.1%{transform:translateY(190%) rotate(10deg)}82%{transform:translateY(-14%) rotate(-5deg)}to{transform:none}}
+/* TikTok vibra con la música y se le separan los colores */
+.redes>.vivo:nth-child(3) svg{animation:ritmo .42s .15s 3 both}
+@keyframes ritmo{0%,to{transform:none;filter:none}20%{transform:translate(-2px,1px) scale(1.16) rotate(-7deg);filter:drop-shadow(-3px 0 #00f2ea) drop-shadow(3px 0 #ff0050)}55%{transform:translate(2px,-1px) scale(.95) rotate(6deg);filter:drop-shadow(3px 0 #00f2ea) drop-shadow(-3px 0 #ff0050)}}
+/* WhatsApp suena como teléfono */
+.redes>.vivo:nth-child(4) svg{animation:suena .95s .15s both}.redes>.vivo:nth-child(4)::after{border:2px solid #25d366;animation:onda .95s .2s both}
+@keyframes suena{0%,to{transform:none}12%,36%,60%{transform:rotate(-17deg) scale(1.12)}24%,48%,72%{transform:rotate(17deg) scale(1.12)}86%{transform:rotate(-5deg)}}
+@keyframes onda{0%{opacity:.95;transform:scale(.9)}to{opacity:0;transform:scale(1.65)}}
+@media(prefers-reduced-motion:reduce){.redes>*::before{transition:none}.redes>* svg,.redes>*::after{animation:none!important}}

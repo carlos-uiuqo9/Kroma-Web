@@ -49,6 +49,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-c
 @media(max-width:860px) and (orientation:landscape){.vi{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr)}.vi-p{padding:14px max(16px,env(safe-area-inset-right)) 14px 16px;gap:8px}.vi-p h3{font-size:20px}.vi-n{gap:8px;margin-top:0;flex-wrap:nowrap}.vi-n .btn{padding-inline:12px}.vi-n span{white-space:nowrap}}
 @media(max-width:360px){.logo{gap:6px}.logo img{height:50px}header .redes{gap:4px}header .redes>*{width:38px;height:38px}}
 </style>
+<link rel="stylesheet" href="redes.css">
 <script>
 // Si el teléfono tiene "Reducir movimiento", la página parte quieta. Con el botón de la portada la persona la activa y se recuerda aquí.
 (()=>{const Q='(prefers-reduced-motion:reduce)',m=matchMedia(Q).matches;let on=/[?&]mover=1/.test(location.search);try{on=on||localStorage.getItem('mover')==='1'}catch{}
@@ -108,4 +109,5 @@ document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=MARCA);
  V.addEventListener('click',e=>{if(e.target===V)return cierraV();const b=e.target.closest('[data-v]');if(b)+b.dataset.v?pasa(+b.dataset.v):cierraV();else if(e.target.closest('#vi-a[href^="#"]')){const q=e.target.closest('a').hash;e.preventDefault();cierraV();document.querySelector(q)?.scrollIntoView()}});
  V.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pasa(1);if(e.key==='ArrowLeft')pasa(-1)});
  let x0=null;const f=V.querySelector('.vi-f');f.addEventListener('pointerdown',e=>x0=e.clientX);f.addEventListener('pointerup',e=>{const d=x0===null?0:e.clientX-x0;x0=null;if(Math.abs(d)>45)pasa(d<0?1:-1)});f.addEventListener('pointercancel',()=>x0=null);$('vi-i').draggable=false}
-</script></body></html>
+</script>
+<script src="redes.js"></script></body></html>
