@@ -105,8 +105,8 @@ header nav{margin-left:auto}header .redes{margin-left:calc(14*var(--p))}header .
 @media(min-width:481px) and (max-width:860px){.vitrina{top:89px}.fija{padding-top:100px}}
 @media(max-width:950px) and (max-height:480px) and (orientation:landscape){.adapta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.vitrina{order:0;top:92px;height:calc(100svh - 100px);min-height:0}.rubros li{min-height:62svh}}
 html:not(.vivo) .objeto{position:static;width:46%;justify-self:center;grid-area:1/1;background:none;clip-path:none}html:not(.vivo) .escenario .guarida{grid-area:1/1}#piel{opacity:.65}
-.lado{position:sticky;top:calc(104*var(--p));align-self:start}.g4{height:min(calc(100svh - 230*var(--p)),calc(520*var(--p)));margin-top:calc(12*var(--p))}#preguntas details{transition:border-color .4s,background .4s;interpolate-size:allow-keywords}#preguntas details[open]{border-color:var(--c1);background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 16%,#111),#111 70%)}#preguntas summary{transition:padding .3s}#preguntas summary:hover{padding-left:calc(26*var(--p))}#preguntas summary::marker{color:var(--c2)}#preguntas details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}#preguntas details[open]::details-content{height:auto}
-@media(max-width:860px){.faq{display:block}.lado{display:contents}.g4{position:sticky;top:0;z-index:3;height:25svh;min-height:150px;background:linear-gradient(#000 88%,transparent);margin:8px 0 6px}}
+.lado{position:sticky;top:calc(104*var(--p));align-self:start}.g4{position:relative;padding-top:calc(96*var(--p));height:min(calc(100svh - 230*var(--p)),calc(560*var(--p)));margin-top:calc(12*var(--p))}#ideas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#preguntas details{transition:border-color .4s,background .4s;interpolate-size:allow-keywords}#preguntas details[open]{border-color:var(--c1);background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 16%,#111),#111 70%)}#preguntas summary{transition:padding .3s}#preguntas summary:hover{padding-left:calc(26*var(--p))}#preguntas summary::marker{color:var(--c2)}#preguntas details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}#preguntas details[open]::details-content{height:auto}
+@media(max-width:860px){.faq{display:block}.lado{display:contents}.g4{padding-top:0;position:sticky;top:0;z-index:3;height:25svh;min-height:150px;background:linear-gradient(#000 88%,transparent);margin:8px 0 6px}}
 @media(min-width:481px) and (max-width:860px){.g4{top:89px}}
 @media(max-width:950px) and (max-height:480px) and (orientation:landscape){.faq{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px}.lado{display:block;top:92px}.g4{position:relative;top:0;height:calc(100svh - 190px);min-height:120px}}
 @media(prefers-reduced-motion:reduce){#preguntas details,#preguntas summary,#preguntas details::details-content{transition:none}}
@@ -162,7 +162,7 @@ html:not(.vivo) .objeto{position:static;width:46%;justify-self:center;grid-area:
 <li><h3>Envías tu material</h3><p>Logo, textos, fotos y datos de contacto.</p></li>
 <li><h3>Revisas el diseño</h3><p>Ves la página antes de que salga y pides los ajustes.</p></li>
 <li><h3>La publicamos</h3><p>Queda en línea con tu dirección web, lista para compartir.</p></li></ol></div><div class="obra" id="obra"><div class="maq" id="obra-maq"></div><div class="muestras" id="muestras"><span>Prueba otros colores:</span></div></div></div></section>
-<section class="band faq" id="preguntas"><div class="lado"><h2>Preguntas frecuentes</h2><div class="guarida g4"></div></div><div>
+<section class="band faq" id="preguntas"><div class="lado"><h2>Preguntas frecuentes</h2><div class="guarida g4"><canvas id="ideas" aria-hidden="true"></canvas></div></div><div>
 <details name="duda" open><summary>¿Qué plan me conviene?</summary><p>Básico si solo necesitas que te encuentren y te escriban. Intermedio si tienes varios servicios que explicar o trabajos que mostrar. Avanzado si quieres cobrar o recibir reservas desde la página.</p></details>
 <details name="duda"><summary>Ya uso Instagram o Facebook, ¿para qué una página?</summary><p>Las redes atraen gente, pero los datos importantes se pierden entre publicaciones. En la página, tus servicios, horario y contacto están siempre en el mismo lugar.</p></details>
 <details name="duda"><summary>¿Qué tengo que preparar?</summary><p>Tu logo si lo tienes, fotos, la lista de servicios o productos y tus datos de contacto. Para una tienda, también los precios de cada producto.</p></details>
@@ -350,13 +350,26 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
  const SUENO=30;       // segundos sin que nadie haga nada para que se duerma
  // El camaleón se muda a la guarida que esté a la vista y toma los colores del rubro elegido
  const guaridas=[...document.querySelectorAll('.guarida')],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);let casa=0,piel1=[...ROSA],piel2=[...CELESTE];
- const mudanza=d=>{let m=casa,v=0;guaridas.forEach((g,i)=>{const q=g.getBoundingClientRect(),w=Math.min(q.bottom,innerHeight)-Math.max(q.top,0)+(i===casa?20:0);if(w>v){v=w;m=i}});if(m!==casa){casa=m;guaridas[m].append(cv)}
+ const mudanza=d=>{let m=casa,v=0;guaridas.forEach((g,i)=>{const q=g.getBoundingClientRect(),w=Math.min(q.bottom,innerHeight)-Math.max(q.top,0)+(i===casa?20:0);if(w>v){v=w;m=i}});if(m!==casa){if(m===2)dudas.ini=performance.now();casa=m;guaridas[m].append(cv)}
   const p=casa===1&&rubroActivo>=0?PALETAS[rubroActivo]:casa===2&&dudas.abierta>=0?PALETAS[(dudas.abierta+5)%6]:PALETAS[5],k=quieto?1:1-Math.exp(-d*4);[[piel1,rgb(p[2])],[piel2,rgb(p[3])]].forEach(([a,b])=>a.forEach((_,i)=>a[i]+=(b[i]-a[i])*k));
   const c=document.activeElement;if(casa===3&&c&&$('f').contains(c)){const q=c.getBoundingClientRect();raton=[q.left+Math.min(q.width-20,16+(c.value||'').length*9),q.top+q.height/2];visto=performance.now()}
   // En las preguntas mira la que abrieron y mueve la boca como si la respondiera
-  const ha=casa===2&&dudas.abierta>=0&&performance.now()<dudas.fin;if(ha){const q=dudas.lista[dudas.abierta].getBoundingClientRect();raton=[q.left+q.width*.3,q.top+q.height*.6];visto=performance.now()}
+  const ha=casa===2&&dudas.abierta>=0&&performance.now()<dudas.fin;if(ha){const q=dudas.lista[dudas.abierta].getBoundingClientRect();raton=performance.now()-dudas.ini<1100||!idea.ojo?[q.left+q.width*.3,q.top+q.height*.6]:idea.ojo;visto=performance.now()}
   habla+=((ha&&!quieto?.1+.24*Math.abs(Math.sin(reloj*7.3)*Math.sin(reloj*3.1+1)):0)-habla)*Math.min(1,d*16)};
  let habla=0;
+ // Gestos del cuerpo según la pregunta: ladeo de cabeza, salto y tamaño
+ let ladeo=0,salto=0,talla=1;const idea={ojo:null,x:0,y:0,a:0,n:-1};
+ const gestos=(d,t,R,libre)=>{const n=casa===2&&dudas.abierta>=0&&libre?dudas.abierta:-1,u=quieto?2.6:(t-dudas.ini)/1000,k=quieto?1:1-Math.exp(-d*7),v=quieto?0:1;
+  ladeo+=((n===0?.13*Math.sin(u*2.2):n===8?.05*Math.sin(u*9)*(u%3<1?1:0):n===4?.05*Math.sin(u*Math.PI*2):0)*v-ladeo)*k;
+  salto+=((n===9?.09*Math.max(0,Math.sin(u*5.2)):n===2&&u%5.6>3.4&&u%5.6<4.4?.14*Math.abs(Math.sin((u%5.6-3.4)*6.28)):0)*v-salto)*Math.min(1,k*2);
+  talla+=((n===5&&!quieto?.74+.26*Math.min(1,(u%6)/2.6):1)-talla)*k;
+  if(n===7&&!quieto&&u<1.8)giro+=d*Math.PI*2/1.8;
+  const L=$('ideas'),G=L.getBoundingClientRect();idea.a+=((n>=0?1:0)-idea.a)*k;
+  if(casa!==2||idea.a<.01){if(idea.n!==-1){idea.n=-1;L.width=L.width}idea.ojo=null;return}
+  if(n>=0)idea.n=n;const[hx,hy,px]=enPantalla([-.62,.86,0],R),techo=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom-G.top),lado=hy-G.top-techo<100,S=lado?Math.min(G.height*.72,G.width*.3):Math.max(80,Math.min(hy-G.top-techo-6,G.width*.5)),x=lado?G.width/2+px*1.5+S*.5:hx-G.left,y=lado?G.height*.46:hy-G.top-S*.52,q=quieto||!idea.x||idea.l!==lado?1:1-Math.exp(-d*5);
+  idea.l=lado;idea.x+=(Math.max(S*.6,Math.min(G.width-S*.6,x))-idea.x)*q;idea.y+=(y-idea.y)*q;
+  const c=enPantalla([-.75,.3,0],R);idea.ojo=[G.left+idea.x+(idea.n===4?S*.5*Math.sin(u*6.28):0),G.top+idea.y+(idea.n===4?-S*.5*Math.cos(u*6.28):0)];
+  dibujaIdea(L,G,idea.n<0?0:idea.n,u,idea.x,idea.y,S/2,idea.a,[(c[0]-G.left-idea.x)/S*2,(c[1]-G.top-idea.y)/S*2,px*.95/S*2,lado])};
  let sueno=0,actividad=0,reloj=0,paso=0,andar=0,cierra=0,parpadeo=2,apretado=false,cerrado=-1e9,movido=0,giros=0,mareo=0,finMareo=0,rueda=0,toques=[],oculto=-1e9,nada=0,suelto=-1e9;
  const ATENTO=4000; // milisegundos que sigue mirando después del último movimiento del mouse
  const TOPE=.8,mira=[[0,0],[0,0]];
@@ -377,7 +390,7 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
  const ins={modo:0,x:0,y:0,vx:0,vy:0,ang:0,mx:0,my:0,t:0,fin:0,s:.33}; // modo 0 no está, 1 pasea, 2 se acerca, 3 la dibuja el camaleón
  const mezcla=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),va=(a,b)=>{const t=Math.max(0,Math.min(1,(caza-a)/(b-a)));return t*t*(3-2*t)};
  // De la figura 3D a la pantalla
- const enPantalla=(p,R)=>{const w=enMundo([p[0]+vaiven[0],p[1]+vaiven[1],p[2]]),f=Math.min(4.35*R.width/R.height,6.1)*(1-.19*lejos),e=7-w[2];
+ const enPantalla=(p,R)=>{const w=enMundo([p[0]+vaiven[0],p[1]+vaiven[1],p[2]]),f=Math.min(4.35*R.width/R.height,6.1)*(1-.19*lejos)*talla,e=7-w[2];
   return[R.left+R.width/2*(1+(w[0]+.5*lejos)*f*R.height/R.width/e),R.top+R.height/2*(1-w[1]*f/e),f/e*R.height/2]};
  const sueltaA=(x,y)=>{ins.x=x;ins.y=y;ins.modo=1;ins.t=0;ins.fin=azar(...PASEO);rumbo()};
  const rumbo=()=>{ins.mx=azar(.08,.92)*innerWidth;ins.my=azar(.14,.86)*innerHeight};
@@ -424,9 +437,9 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
   if(caza>6){caza=-1;espera=azar(...HAMBRE)}};
  const matriz=([x,y])=>{const a=Math.hypot(x,y);if(a<1e-4)return[1,0,0,0,1,0,0,0,1];x/=a;y/=a;const c=Math.cos(a),s=Math.sin(a),t=1-c;return[c+x*x*t,x*y*t,-y*s,x*y*t,c+y*y*t,x*s,y*s,-x*s,c]};
  const pinta=()=>{const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(!w)return;if(cv.width!==(w*k|0)||cv.height!==(h*k|0)){cv.width=w*k;cv.height=h*k}
-  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const f=Math.min(4.35*w/h,6.1)*(1-.19*lejos);uo.forEach((u,i)=>gl.uniformMatrix3fv(u,false,matriz(mira[i])));gl.uniform4f(ur,Math.cos(giro),Math.sin(giro),Math.cos(inc),Math.sin(inc));gl.uniform3f(ue,f*h/w,f,mareo*.1*Math.sin(reloj*4.2));
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const f=Math.min(4.35*w/h,6.1)*(1-.19*lejos)*talla;uo.forEach((u,i)=>gl.uniformMatrix3fv(u,false,matriz(mira[i])));gl.uniform4f(ur,Math.cos(giro),Math.sin(giro),Math.cos(inc),Math.sin(inc));gl.uniform3f(ue,f*h/w,f,mareo*.1*Math.sin(reloj*4.2)+ladeo);
   const vivo=quieto?0:1,sube=[0,Math.PI,Math.PI,0].flatMap(q=>[-andar*.17*Math.sin(paso+q),andar*.15*Math.max(0,Math.cos(paso+q)),0]);
-  gl.uniform3fv(uL,sube);vaiven=[vivo*(1-sueno)*.035*Math.sin(reloj*1.4),vivo*((1-sueno)*.012*Math.sin(reloj*2.1)+andar*.018*Math.sin(paso*2))+sueno*(.022*Math.sin(reloj*1.5)-.15)];gl.uniform3f(um,...vaiven,mareo*.05*Math.sin(reloj*3.1));
+  gl.uniform3fv(uL,sube);vaiven=[vivo*(1-sueno)*.035*Math.sin(reloj*1.4),salto+vivo*((1-sueno)*.012*Math.sin(reloj*2.1)+andar*.018*Math.sin(paso*2))+sueno*(.022*Math.sin(reloj*1.5)-.15)];gl.uniform3f(um,...vaiven,mareo*.05*Math.sin(reloj*3.1));
   gl.uniform4f(uT,cierra,vivo*((1-.85*sueno)*.42*Math.sin(reloj*1.5)+mareo*.3*Math.sin(reloj*6)),vivo*(1-sueno)*.3*Math.sin(reloj*.9)-sueno*.45,rueda);gl.uniform2f(uH,nada,9*k);
   gl.uniform4f(uQ,...bicho,tam);gl.uniform4f(uK,.45+.25*Math.sin(reloj*1.7),Math.sin(reloj*38),Math.max(boca,habla),.5*lejos);gl.uniform3f(uZ,...punta);
   gl.uniform3f(uX,...piel1);gl.uniform3f(uY,...piel2);gl.uniform1f(uO,1);gl.drawArrays(gl.TRIANGLES,0,FIGURA);gl.uniform1f(uO,0);if(mareo>.02)gl.drawArrays(gl.TRIANGLES,FIGURA,CAZA-FIGURA);
@@ -435,7 +448,7 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
  const cuadro=t=>{pide=0;const d=antes?Math.min(t-antes,50)/1000:0;antes=t;
   const fuera=!$('intro')&&!$('escamas'),R=cv.getBoundingClientRect(),dormido=!quieto&&fuera&&caza<0&&mareo===0&&t-oculto>INVISIBLE+1500&&t-actividad>SUENO*1000,mareado=mareo>0&&t<finMareo,escondido=t-oculto<INVISIBLE,atento=raton&&fuera&&!mareado&&!escondido&&t-visto<ATENTO,f=Math.min(4.35*R.width/R.height,6.1);
   const antesG=giro;reloj+=d;mudanza(d);
-  if(!quieto)cazar(d,!dormido&&fuera&&!mano&&!mareado&&!escondido&&nada<.05&&t-suelto>1200&&t-cerrado>900,R,dormido);
+  if(!quieto)cazar(d,!dormido&&fuera&&!mano&&!mareado&&!escondido&&nada<.05&&t-suelto>1200&&t-cerrado>900&&!(casa===2&&dudas.abierta>=0&&t-dudas.ini<7000),R,dormido);
   if(!fuera)actividad=t;sueno+=((dormido?1:0)-sueno)*(1-Math.exp(-d*(dormido?1.3:5)));if(!dormido&&sueno<.01)sueno=0;
   const caza1=caza>=0;
   if(!mano&&!quieto&&fuera&&nada<.05){inc+=(.16-inc)*Math.min(1,d*1.5);
@@ -458,6 +471,7 @@ void main(){if(H.x>0.){vec2 r=vec2(1.,1.732),f=gl_FragCoord.xy/H.y,a=mod(f,r)-r*
   nada+=((escondido?1:-1)*d/1.1);nada=Math.max(0,Math.min(1,nada));
   const desde=(x,y)=>[(x-R.left-R.width/2)/(R.width/2)*4.6/(f*R.height/R.width)-.5*lejos,-(y-R.top-R.height/2)/(R.height/2)*4.6/f,2.4];
   mira.forEach((m,i)=>{const q=mareo>.1?[.62*mareo*Math.cos(reloj*7+i*2),.62*mareo*Math.sin(reloj*7+i*2)]:ins.modo===3&&caza<4.1?apunta(i?-1:1,enMundo(bicho)):ins.modo===2||ins.modo===1&&!atento&&!dormido?apunta(i?-1:1,desde(ins.x,ins.y)):atento?apunta(i?-1:1,desde(...raton)):[0,0],k=quieto?1:1-Math.exp(-d*9);m[0]+=(q[0]-m[0])*k;m[1]+=(q[1]-m[1])*k});
+  gestos(d,t,R,fuera&&!dormido&&!mareado&&!escondido&&caza<0);
   if(ve)pinta();if(!quieto||ve&&(nada>0||escondido||apretado||cierra>.01||t-cerrado<700))sigue();else antes=0};
  const sigue=()=>{if(!pide)pide=requestAnimationFrame(cuadro)};
 ['pointermove','pointerdown'].forEach(n=>addEventListener(n,e=>{if(n==='pointermove'&&raton&&raton[0]===e.clientX&&raton[1]===e.clientY)return;raton=[e.clientX,e.clientY];visto=performance.now();if(ve)sigue()},{passive:true}));
@@ -512,10 +526,48 @@ const FIGURAS=[
 const barra=u=>`<div class="barra"><i></i><i></i><i></i><span>${u}</span></div>`;
 // Rubros
 // Preguntas: al abrir una, el camaleón la mira, la "responde" y toma su color
-const dudas={lista:[...document.querySelectorAll('#preguntas details')],abierta:0,fin:0};
-dudas.lista.forEach((q,i)=>{const p=PALETAS[(i+5)%6];q.style.setProperty('--c1',p[2]);q.style.setProperty('--c2',p[3]);q.addEventListener('toggle',()=>{if(q.open){if(dudas.abierta===i)return;dudas.lista.forEach(o=>{if(o!==q)o.open=false});dudas.abierta=i;dudas.fin=performance.now()+Math.min(4200,900+q.lastElementChild.textContent.length*16);
+const dudas={lista:[...document.querySelectorAll('#preguntas details')],abierta:0,fin:0,ini:0};
+dudas.lista.forEach((q,i)=>{const p=PALETAS[(i+5)%6];q.style.setProperty('--c1',p[2]);q.style.setProperty('--c2',p[3]);q.addEventListener('toggle',()=>{if(q.open){if(dudas.abierta===i)return;dudas.lista.forEach(o=>{if(o!==q)o.open=false});dudas.abierta=i;dudas.ini=performance.now();dudas.fin=dudas.ini+Math.max(3200,Math.min(5000,900+q.lastElementChild.textContent.length*18));
  // Al cerrarse la anterior la página se corre: que la pregunta no quede tapada
  setTimeout(()=>{const g=document.querySelector('.g4'),l=getComputedStyle(g).position==='sticky'?g.getBoundingClientRect().bottom:document.querySelector('header').getBoundingClientRect().bottom,y=q.getBoundingClientRect().top-Math.max(0,l)-10;if(q.open&&y<0)scrollBy({top:y,behavior:quietud?'auto':'smooth'})},400)}else if(dudas.abierta===i)dudas.abierta=-1;dispatchEvent(new Event('scroll'))})});
+// Lo que "piensa" el camaleón en cada pregunta. Una función por pregunta, en el mismo orden.
+// c: lienzo con el centro en 0,0 y la caja de -1 a 1; u: segundos; A y B: colores; H: cabeza [x,y,radio]
+const TAU=Math.PI*2,lim=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),suave=v=>{v=lim(v);return v*v*(3-2*v)},rebota=v=>v<=0?0:v>=1?1:1+Math.pow(2,-9*v)*Math.sin((v*9-.75)*TAU/3),
+ caja=(c,x,y,w,h,q,f,l)=>{c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,Math.min(q,w/2,h/2));if(f){c.fillStyle=f;c.fill()}if(l){c.strokeStyle=l;c.stroke()}},
+ disco=(c,x,y,q,f,l)=>{c.beginPath();c.arc(x,y,Math.max(0,q),0,TAU);if(f){c.fillStyle=f;c.fill()}if(l){c.strokeStyle=l;c.stroke()}},
+ letra=(c,t,x,y,k,f)=>{c.save();c.translate(x,y);c.scale(k/100,k/100);c.font='800 100px "Space Grotesk",Manrope,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(t,0,4);c.restore()},
+ en=(c,x,y,k,g,f)=>{c.save();c.translate(x,y);c.rotate(g);c.scale(k,k);f();c.restore()},
+ visto=(c,x,y,k,v,f)=>{if(v<=0)return;c.beginPath();c.moveTo(x-k,y);const a=lim(v*3),b=lim((v*3-1)/2);c.lineTo(x-k+a*k*.7,y+a*k*.6);if(b>0)c.lineTo(x-k*.3+b*k*1.4,y+k*.6-b*k*1.4);c.strokeStyle=f;c.stroke()},
+ corazon=(c,f)=>{c.beginPath();c.moveTo(0,.9);c.bezierCurveTo(-1.5,-.1,-.8,-1.1,0,-.4);c.bezierCurveTo(.8,-1.1,1.5,-.1,0,.9);c.fillStyle=f;c.fill()},
+ engrane=(c,x,y,q,n,g,f)=>{c.beginPath();for(let i=0;i<n*4;i++){const a=g+(i-.5)/(n*4)*TAU,m=i%4<2?q*1.18:q*.9;c.lineTo(x+m*Math.cos(a),y+m*Math.sin(a))}c.closePath();c.fillStyle=f;c.fill();disco(c,x,y,q*.38,'#000')};
+const IDEAS=[
+ // ¿Qué plan me conviene?: signos de pregunta que le salen de la cabeza
+ (c,u,A,B)=>{for(let i=0;i<5;i++){const v=u/2.8-i/5;if(v<0)continue;const m=Math.floor(v),t=v-m,z=[-.5,.42,-.05,.62,-.3][(i+m)%5];c.globalAlpha*=1;const a=c.globalAlpha;c.globalAlpha=a*lim(t*7)*lim((1-t)*3.5);en(c,z*(.3+t)+.08*Math.sin(u*3+i),1.05-1.85*t,rebota(t*2.6),.35*Math.sin(u*2.4+i*2),()=>letra(c,'?',0,0,.62+.16*(i%3),[A,B,'#fff'][i%3]));c.globalAlpha=a}},
+ // Instagram o Facebook: los me gusta y mensajes giran sueltos y terminan juntos en tu página
+ (c,u,A,B,H)=>{const w=u%5.4,j=suave((w-2.6)/.8)*(1-suave((w-4.7)/.6)),k=1+.14*Math.sin(lim((w-3.1)/.7)*Math.PI);
+  en(c,0,-.05,k,0,()=>{caja(c,0,0,1.35,1,.1,'#15151a',A);c.beginPath();c.moveTo(-.67,-.27);c.lineTo(.67,-.27);c.stroke();[-.53,-.41,-.29].forEach(x=>disco(c,x,-.385,.035,B));c.globalAlpha*=.35;caja(c,0,.12,1,.42,.05,null,'#fff')});
+  for(let i=0;i<6;i++){const g=u*1.5+i/6*TAU,x=H[0]+H[2]*1.15*Math.cos(g),y=H[1]+H[2]*(.34*Math.sin(g)-.4),tras=Math.sin(g)<0&&Math.abs(Math.cos(g))<.8,a=c.globalAlpha;c.globalAlpha=a*(tras?.12+.88*j:1);
+   en(c,x+(-.36+.36*(i%3)-x)*j,y+(.02+.2*(i>2)-y)*j,.17-.07*j,.2*Math.sin(u*3+i),()=>{if(i%2)corazon(c,A);else{caja(c,0,-.1,1.9,1.35,.4,B);c.beginPath();c.moveTo(-.5,.5);c.lineTo(-.55,1.05);c.lineTo(.1,.5);c.fill();[-.45,0,.45].forEach(q=>disco(c,q,-.1,.13,'#000'))}});c.globalAlpha=a}},
+ // ¿Qué tengo que preparar?: una lista que se va marcando
+ (c,u,A,B)=>{const w=u%5.6;en(c,0,-.08,1+.07*Math.sin(lim((w-3.3)/.6)*Math.PI),-.05+.03*Math.sin(u*2),()=>{caja(c,0,.05,1.2,1.65,.1,'#fff');caja(c,0,-.76,.46,.18,.06,A);c.lineWidth*=1.5;for(let i=0;i<4;i++){const y=-.42+i*.33,v=(w-.5-i*.7)/.4;caja(c,-.38,y,.22,.22,.04,v>0?A:null,A);c.save();c.lineWidth=.045;visto(c,-.38,y,.075,v,'#fff');c.restore();caja(c,.14,y,.62-.12*(i%2),.075,.04,v>1?B:'#b9bcc4')}})},
+ // ¿Se verá bien en el celular?: una pantalla que se encoge hasta ser teléfono y reordena todo
+ (c,u,A,B)=>{const w=u%5,m=suave((w-.9)/.9)*(1-suave((w-3.9)/.9)),W=1.9-1.08*m,h=1.15+.45*m;c.save();c.translate(0,-.08);caja(c,0,0,W,h,.1+.06*m,'#15151a',B);c.lineWidth*=1.2;const x0=-W/2+.12,an=W-.24;caja(c,0,-h/2+.2,an,.16,.04,A);for(let i=0;i<3;i++){const cw=(an-.16)/3,x=x0+cw/2+i*(cw+.08),y=.12;caja(c,x+(0-x)*m,y+(-h/2+.5+i*.36-y)*m,cw+(an-cw)*m,.58-.3*m,.05,i===1?A:B)}c.restore();if(m>.95)for(const k of[-1,1])en(c,k*(.62+.05*Math.sin(u*14)),-.08,1,0,()=>{c.beginPath();c.arc(0,0,.16,k>0?-.8:Math.PI-.8,k>0?.8:Math.PI+.8);c.strokeStyle=A;c.stroke()})},
+ // ¿Cuánto demora?: un reloj que corre
+ (c,u,A,B)=>{const g=u*TAU,t=.03*Math.sin(u*TAU*2);en(c,0,-.05,1,t,()=>{for(const k of[-1,1])en(c,k*.5,-.68,1,k*.7,()=>caja(c,0,0,.4,.22,.11,B));disco(c,0,0,.78,'#15151a');c.lineWidth*=2.2;disco(c,0,0,.78,null,A);for(let i=0;i<12;i++){const a=i/12*TAU;disco(c,.62*Math.cos(a),.62*Math.sin(a),i%3?.022:.045,'#fff')}c.beginPath();c.moveTo(0,0);c.arc(0,0,.52,-Math.PI/2,-Math.PI/2+g/12%TAU);c.closePath();const a=c.globalAlpha;c.globalAlpha=a*.28;c.fillStyle=B;c.fill();c.globalAlpha=a;[[g/12,.34,'#fff'],[g,.52,B]].forEach(([q,l,f])=>{c.beginPath();c.moveTo(0,0);c.lineTo(l*Math.sin(q),-l*Math.cos(q));c.strokeStyle=f;c.stroke()});disco(c,0,0,.07,A)})},
+ // Partir con el Básico y crecer: bloques que caen y forman una escalera (y él crece)
+ (c,u,A,B)=>{const w=u%6,a=c.globalAlpha;c.globalAlpha=a*(1-suave((w-5.5)/.5));let n=0;for(let i=0;i<3;i++)for(let j=0;j<=i;j++){const v=(w-.2-n++*.38)/.5;if(v<=0)continue;const t=lim(v),y=.68-j*.45-(1-t*t)*.55,q=v>1?.12*Math.exp(-(v-1)*5)*Math.cos((v-1)*16):0;en(c,-.55+i*.55,y,1,0,()=>{c.globalAlpha*=lim(t*4);c.scale(1+q,1-q);caja(c,0,0,.48,.4,.07,[A,B,'#fff'][i])})}const e=rebota((w-2.8)/.9);if(e>0)en(c,.55,-.62,.24*e,u*.8,()=>{c.beginPath();for(let i=0;i<10;i++){const g=i/10*TAU-Math.PI/2,m=i%2?.45:1;c.lineTo(m*Math.cos(g),m*Math.sin(g))}c.closePath();c.fillStyle=B;c.fill()});c.globalAlpha=a},
+ // El dominio: un mundo que gira y la dirección que se escribe sola
+ (c,u,A,B)=>{const w=u%5.5,t='tunegocio.cl';c.save();c.translate(0,-.32);disco(c,0,0,.56,'#15151a',B);for(let i=0;i<4;i++){const z=Math.cos((u*.22+i/4)%1*Math.PI);c.beginPath();c.ellipse(0,0,Math.abs(z)*.56,.56,0,z>0?-Math.PI/2:Math.PI/2,z>0?Math.PI/2:Math.PI*1.5);c.strokeStyle=B;c.stroke()}[-.28,0,.28].forEach(y=>{const x=Math.sqrt(.3136-y*y);c.beginPath();c.moveTo(-x,y);c.lineTo(x,y);c.stroke()});c.restore();caja(c,0,.52,1.95,.44,.22,'#fff',A);const n=Math.floor(lim((w-.4)/1.7)*t.length+.01);c.save();c.translate(-.8,.52);c.scale(.0024,.0024);c.font='700 100px "Space Grotesk",Manrope,sans-serif';c.textBaseline='middle';c.fillStyle='#0d0d10';const an=Math.min(1,560/c.measureText(t).width);c.scale(an,an);c.fillText(t.slice(0,n),0,4);if(w<2.3||u%1<.5)c.fillRect(c.measureText(t.slice(0,n)).width+8,-48,9,92);c.restore();const v=rebota((w-2.3)/.7);if(v>0)en(c,.94,.3,.2*v,0,()=>{disco(c,0,0,1,A);c.lineWidth=.24;visto(c,0,0,.42,(w-2.4)/.4,'#fff')})},
+ // Una ronda de cambios: flechas que dan la vuelta a su cabeza y un lápiz que corrige (y él da un giro)
+ (c,u,A,B,H)=>{const x=H[0],y=H[1]-H[2]*.3,a=c.globalAlpha,g0=u*2.1;c.save();const lw=c.lineWidth*2.6;for(let k=0;k<2;k++){const n=22,l=TAU*.4;for(let i=0;i<n;i++){const g=g0+k*Math.PI+i/n*l,h=g+l/n*1.15,z=Math.sin(g);c.globalAlpha=a*(z<-.1&&Math.abs(Math.cos(g))<.82?.12:1);c.lineWidth=lw*(.12+.88*i/n);c.beginPath();c.moveTo(x+H[2]*1.02*Math.cos(g),y+H[2]*.4*z);c.lineTo(x+H[2]*1.02*Math.cos(h),y+H[2]*.4*Math.sin(h));c.strokeStyle=k?B:A;c.stroke()}const g=g0+k*Math.PI+l,z=Math.sin(g);c.globalAlpha=a*(z<-.1&&Math.abs(Math.cos(g))<.82?.12:1);en(c,x+H[2]*1.02*Math.cos(g),y+H[2]*.4*z,.17,Math.atan2(.4*Math.cos(g),-1.2*z),()=>{c.beginPath();c.moveTo(1,0);c.lineTo(-.6,-.9);c.lineTo(-.6,.9);c.closePath();c.fillStyle=k?B:A;c.fill()})}c.restore();if(H[3])return;
+  const w=u%3,t=lim(w/2.1),q=-.6+1.2*t,s=.1*Math.sin(t*TAU*4);c.beginPath();for(let i=0;i<=40*t;i++){const m=i/40;c.lineTo(-.6+1.2*m,-.15+.1*Math.sin(m*TAU*4))}c.strokeStyle='#fff';c.globalAlpha=a*(1-suave((w-2.5)/.5));c.stroke();c.globalAlpha=a;en(c,q,-.15+s,.24,.62,()=>{caja(c,0,-1.6,.7,2,.05,B);caja(c,0,-2.75,.7,.4,.1,A);c.beginPath();c.moveTo(-.35,-.62);c.lineTo(.35,-.62);c.lineTo(0,0);c.closePath();c.fillStyle='#fff';c.fill()})},
+ // Cambios después de publicada: engranajes que trabajan y sueltan chispas
+ (c,u,A,B)=>{const g=u*1.3;engrane(c,-.3,.12,.5,10,g,A);engrane(c,.5,-.36,.3,6,-g*10/6+.28,B);for(let i=0;i<7;i++){const t=(u*1.1+i/7)%1,q=i*2.4;c.save();c.globalAlpha*=1-t;disco(c,.16+(.15+.75*t)*Math.cos(q),-.12+(.15+.75*t)*Math.sin(q)+.4*t*t,.045*(1-t*.5),'#fff');c.restore()}},
+ // El precio es un rango: monedas que caen, le rebotan en la cabeza y un marcador entre mínimo y máximo
+ (c,u,A,B)=>{const m=.5+.5*Math.sin(u*1.3);c.save();c.lineWidth*=2;c.beginPath();c.moveTo(-.85,-.82);c.lineTo(.85,-.82);c.strokeStyle='#5c5c66';c.stroke();c.beginPath();c.moveTo(-.85,-.82);c.lineTo(-.85+1.7*m,-.82);c.strokeStyle=A;c.stroke();disco(c,-.85+1.7*m,-.82,.13,B);c.restore();
+  for(let i=0;i<6;i++){const v=u/2.1+i/6;if(u/2.1<(1-i/6)%1-.02&&u<2.1&&v<1)continue;const t=v%1,z=[-.35,.3,-.05,.45,-.5,.15][i],b=t>.55?(t-.55)/.45:0,x=z*(1+b*1.7),y=t<.55?-.6+1.5*(t/.55)**2:.9-1.1*Math.sin(b*2.4)*(1-b*.3);c.save();c.globalAlpha*=lim(t*8)*(1-suave((b-.55)/.45));c.translate(x,y);c.scale(Math.max(.12,Math.abs(Math.cos(u*5+i))),1);disco(c,0,0,.2,i%2?A:B);disco(c,0,0,.145,null,'#0008');letra(c,'$',0,0,.24,'#fff');c.restore()}}];
+const dibujaIdea=(L,G,n,u,x,y,s,a,H)=>{const k=Math.min(devicePixelRatio||1,2),W=G.width*k|0,h=G.height*k|0;if(L.width!==W||L.height!==h){L.width=W;L.height=h}const c=L.getContext('2d'),p=PALETAS[(n+5)%6];
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,h);const e=n===1||n===7||n===0||n===9?1:Math.max(0,rebota(u/.7));if(!e)return;c.setTransform(s*k*e,0,0,s*k*e,x*k,y*k);c.globalAlpha=a;c.lineWidth=.05;c.lineCap=c.lineJoin='round';c.save();IDEAS[n](c,u,p[2],p[3],H);c.restore()};
 let rubroActivo=-1;const filas=[...document.querySelectorAll('.rubros li')];
 const ponRubro=i=>{if(i===rubroActivo)return;rubroActivo=i;viste(document.querySelector('.adapta'),PALETAS[i]);filas.forEach((f,k)=>{f.classList.toggle('on',k===i);f.querySelector('button').setAttribute('aria-pressed',k===i)});
  const o=$('objeto');o.innerHTML=dibujo(FIGURAS[i]);o.classList.remove('cambia');void o.offsetWidth;o.classList.add('cambia')};
