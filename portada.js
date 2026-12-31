@@ -360,7 +360,8 @@ if(new URLSearchParams(location.search).get('plan')!==null||new URLSearchParams(
 $('intro')?.addEventListener('click',()=>$('intro').remove());
 $('intro')?.addEventListener('animationend',e=>{if(e.target===$('intro'))$('intro').remove()});
 document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=MARCA);
-$('plans').innerHTML=PLANES.map((p,i)=>`<article class="plan${i===1?' pick':''}" id="plan-${i}"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.para}</p><div class="box"><span class="pay">Pago único, valor de referencia</span><div class="price">${p.precio} ${MONEDA}</div><small>Sin mensualidad obligatoria. La página es tuya.</small></div><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><p class="no"><b>Se cotiza aparte:</b> ${p.no}</p><a class="btn ${i===1?'main':'alt'}" href="#pedir" data-p="${i}">Cotizar ${p.n}</a></article>`).join('');
+$('desde').innerHTML=PLANES.map((p,i)=>`<a href="#plan-${i}"><b>${p.n}</b><span>desde<strong>${p.precio.split(' ')[0]}</strong></span></a>`).join('');
+$('plans').innerHTML=PLANES.map((p,i)=>{const[d,,h]=p.precio.split(' ');return`<article class="plan" id="plan-${i}"><header><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.para}</p></header><div class="box"><span class="pay">Pago único, desde</span><div class="price">${d}</div><small>${h?`hasta ${h} ${MONEDA}, según lo que necesites`:MONEDA}</small></div><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><footer><p class="no"><b>Se cotiza aparte:</b> ${p.no}</p><a class="btn" href="#pedir" data-p="${i}">Cotizar ${p.n}</a></footer></article>`}).join('');
 if(BORRADOR)$('note').textContent='Borrador: precios y contenido de los planes por confirmar.';
 $('plan').innerHTML=PLANES.map((p,i)=>`<option${i===1?' selected':''}>${p.n}</option>`).join('')+'<option>Solo un logo</option>';
 $('send').innerHTML=WHATSAPP?'<a class="btn wa" id="go" target="_blank" rel="noopener">Enviar por WhatsApp</a>':'<button class="btn" id="go" type="button">Copiar mensaje</button>';
@@ -474,7 +475,7 @@ const IDEAS=[
 const dibujaIdea=(L,G,n,u,x,y,s,a,H)=>{const k=Math.min(devicePixelRatio||1,2),W=G.width*k|0,h=G.height*k|0;if(L.width!==W||L.height!==h){L.width=W;L.height=h}const c=L.getContext('2d'),p=PALETAS[(n+5)%6];
  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,h);const e=n===1||n===7||n===0||n===9?1:Math.max(0,rebota(u/.7));if(!e)return;c.setTransform(s*k*e,0,0,s*k*e,x*k,y*k);c.globalAlpha=a;c.lineWidth=.05;c.lineCap=c.lineJoin='round';c.save();IDEAS[n](c,u,p[2],p[3],H);c.restore()};
 let rubroActivo=-1;const filas=[...document.querySelectorAll('.rubros li')];
-const ponRubro=i=>{if(i===rubroActivo)return;rubroActivo=i;viste(document.querySelector('.adapta'),PALETAS[i]);filas.forEach((f,k)=>{f.classList.toggle('on',k===i);f.querySelector('button').setAttribute('aria-pressed',k===i)});
+const ponRubro=i=>{if(i===rubroActivo)return;rubroActivo=i;viste($('rubros'),PALETAS[i]);filas.forEach((f,k)=>{f.classList.toggle('on',k===i);f.querySelector('button').setAttribute('aria-pressed',k===i)});
  const o=$('objeto');o.innerHTML=dibujo(FIGURAS[i]);o.classList.remove('cambia');void o.offsetWidth;o.classList.add('cambia')};
 filas.forEach((f,i)=>f.querySelector('button').addEventListener('click',()=>{ponRubro(i);f.scrollIntoView({block:'center',behavior:quietud?'auto':'smooth'})}));
 ponRubro(0);
@@ -515,4 +516,7 @@ try{camaleon()}catch(e){console.error(e)}
  if(MENOS){c.hidden=false;b.textContent='Activar animaciones';p.textContent='Tu equipo tiene activada la opción «Reducir movimiento», por eso la página está quieta.';b.onclick=()=>{let u='';try{localStorage.setItem('mover','1');if(localStorage.getItem('mover')!=='1')throw 0}catch{u='?mover=1'}u?location.search=u:location.reload();}}
  else if(tactil&&D&&document.documentElement.classList.contains('vivo')){if(D.requestPermission){c.hidden=false;b.textContent='Mover con el teléfono';b.onclick=async()=>{let r;try{r=await D.requestPermission()}catch{}if(r==='granted')oye();else p.textContent='Safari no dio el permiso. Igual puedes girarlo con el dedo.'}}else oye()}}
 if(!WHATSAPP)$('go').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('go').textContent='Mensaje copiado'}catch{const r=document.createRange();r.selectNodeContents($('out'));getSelection().removeAllRanges();getSelection().addRange(r);$('go').textContent='Selecciónalo y cópialo'}setTimeout(()=>$('go').textContent='Copiar mensaje',2500)});
+// El botón de dudas se aparta al bajar en el celular y al llegar al pie, para no tapar el texto
+{const b=$('abrir'),n=document.querySelector('.pie-n');let y0=scrollY,baja=false,pie=false;const pon=()=>b.classList.toggle('fuera',$('ayuda').hidden&&(pie||baja&&innerWidth<720));
+ new IntersectionObserver(q=>{pie=q[0].isIntersecting;pon()}).observe(n);addEventListener('scroll',()=>{const d=scrollY-y0;if(Math.abs(d)<12)return;baja=d>0&&scrollY>200;y0=scrollY;pon()},{passive:true})}
 }
