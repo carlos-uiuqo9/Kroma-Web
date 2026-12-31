@@ -14,18 +14,18 @@ document.querySelectorAll('.redes').forEach(e=>e.innerHTML=Object.keys(ICONOS).m
  return u?`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ico(k)}</a>`:`<span role="img" aria-label="${n}, enlace pendiente" title="${n}: falta el enlace">${ico(k)}</span>`}).join(''));
 const entrada=()=>{
  // Tiempos en milisegundos: sube los números para que vaya más lento
- const LOGO=1700,NITIDO=2100,CUBRE=3300,LLENO=5100,RETIRA=5250,FIN=7450;
+ const LOGO=1700,NITIDO=2100,SALE=3300,FIN=4400;
  const cv=document.createElement('canvas'),x=cv.getContext('2d'),W=document.documentElement.clientWidth,H=Math.max(innerHeight,$('intro').offsetHeight),k=Math.min(devicePixelRatio||1,1.5);
  cv.id='escamas';cv.setAttribute('aria-hidden','true');cv.width=W*k;cv.height=H*k;document.body.append(cv);
  const lim=t=>Math.max(0,Math.min(1,t)),suave=t=>{t=lim(t);return t*t*t*(t*(6*t-15)+10)};
- const ROSA=[255,39,104],CELESTE=[0,238,255],OSCURO=[11,15,25],NEGRO=[24,24,27]; // los del logo y el negro de las escamas
+ const ROSA=[255,39,104],CELESTE=[0,238,255],OSCURO=[11,15,25]; // los del logo
  const hexa=(g,q)=>{g.beginPath();for(let i=0;i<6;i++){const o=Math.PI/3*i+Math.PI/6;g.lineTo(Math.cos(o)*q,Math.sin(o)*q)}g.closePath()};
  const juego=r=>{const D=Math.ceil(r*2.3),pinta=(c,l)=>{const m=document.createElement('canvas'),g=m.getContext('2d'),q=r*1.05,col='rgb('+c.map(v=>v*l|0)+')';m.width=m.height=Math.ceil(D*k);g.scale(k,k);g.translate(D/2,D/2);
    hexa(g,q);g.fillStyle=col;g.fill();g.save();g.clip();
    g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.moveTo(q,-q*.5);g.lineTo(q,q);g.lineTo(-q,q);g.lineTo(-q,q*.5);g.lineTo(0,0);g.closePath();g.fill();
    hexa(g,q*.6);g.fillStyle=col;g.fill();g.beginPath();g.moveTo(-q*.52,-q*.3);g.lineTo(0,-q*.6);g.lineTo(q*.52,-q*.3);g.lineTo(0,0);g.closePath();g.fillStyle='rgba(255,255,255,.13)';g.fill();g.restore();
    hexa(g,q);g.lineWidth=Math.min(1.6,r*.1);g.strokeStyle='rgba(0,0,0,.7)';g.stroke();return m};
-  return{D,T:[ROSA,CELESTE,OSCURO,NEGRO].map(c=>[1,.9,.78].map(l=>pinta(c,l)))}};
+  return{D,T:[ROSA,CELESTE,OSCURO].map(c=>[1,.9,.78].map(l=>pinta(c,l)))}};
  // Dibuja un hexágono de tamaño z
  const pon=({D,T},e,z)=>{if(z<.01)return;x.setTransform(k,0,0,k,e.cx*k,e.cy*k);x.rotate((1-z)*.6);x.scale(z,z);x.drawImage(T[e.c][e.l],-D/2,-D/2,D,D)};
  const malla=(r,x0,y0,w,h,f)=>{const L=[],an=r*Math.sqrt(3),al=r*1.5;for(let j=0;j*al<h+r*2;j++)for(let i=0;i*an<w+an;i++){const e=f(x0+i*an+(j%2?an/2:0),y0+j*al);if(e){e.l=Math.random()*3|0;L.push(e)}}return L};
@@ -35,16 +35,15 @@ const entrada=()=>{
  x.setTransform(1,0,0,1,0,0);
  const L1=malla(r1,c.left,c.top,c.width,c.height,(cx,cy)=>{const n=P.findIndex(p=>x.isPointInPath(p,(cx-c.left)*esc-6,(cy-c.top)*esc-6,'evenodd'));if(n<0)return;
   return{cx,cy,c:n,d:Math.hypot(cx-c.left-c.width/2,cy-c.top-c.height/2)/(c.width/2)*.92+Math.random()*.08}});
- // Hexágonos que cubren la pantalla
- const r2=Math.max(15,Math.min(25,W/52)),J2=juego(r2),L2=malla(r2,0,0,W,H,(cx,cy)=>({cx,cy,c:3,d:Math.hypot(cx-W/2,cy-H/2)/Math.hypot(W/2,H/2)*.93+Math.random()*.07}));
+ // Al salir, el logo viaja hasta su lugar en el menú y el fondo se aclara
+ const m=document.querySelector('header .logo img').getBoundingClientRect(),dx=m.left+m.width/2-c.left-c.width/2,dy=m.top+m.height/2-c.top-c.height/2,ez=m.width/c.width;
  let t=0,antes=0;
  const cuadro=now=>{t+=antes?Math.min(now-antes,40):0;antes=now;const I=$('intro');
-  if(!I&&t<LLENO||t>=FIN){cv.remove();I?.remove();return}
+  if(!I||t>=FIN){cv.remove();I?.remove();return}
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
-  if(t<CUBRE){const n=suave((t-NITIDO)/600);svg.style.opacity=n;nom.style.opacity=suave((t-NITIDO-150)/700);nom.style.transform='translateY('+(1-suave((t-NITIDO-150)/700))*14+'px)';
+  if(t<SALE){const n=suave((t-NITIDO)/600);svg.style.opacity=n;nom.style.opacity=suave((t-NITIDO-150)/700);nom.style.transform='translateY('+(1-suave((t-NITIDO-150)/700))*14+'px)';
    const h=1-suave((t-NITIDO-300)/650);if(h>0){x.globalAlpha=h;for(const e of L1)pon(J1,e,suave((t-e.d*(LOGO-900))/900));x.globalAlpha=1}}
-  else{if(t>=LLENO)I?.remove();
-   for(const e of L2)pon(J2,e,suave((t-CUBRE-e.d*950)/800)*(1-suave((t-RETIRA-e.d*1250)/900)))}
+  else{const v=suave((t-SALE)/1000);svg.style.transform=`translate(${dx*v}px,${dy*v}px) scale(${1+(ez-1)*v})`;nom.style.opacity=1-suave((t-SALE)/450);I.style.background='rgba(0,0,0,'+(1-suave((t-SALE-250)/800))+')'}
   requestAnimationFrame(cuadro)};
  requestAnimationFrame(cuadro)};
 /* Camaleón en 3D: figura de caras planas armada desde las vistas de lado y de frente. Se gira arrastrando. */
