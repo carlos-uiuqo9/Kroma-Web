@@ -1,12 +1,12 @@
 // Menú con servicios: lo que muestra cada botón. Los precios salen de datos.js
 {const M=document.getElementById('menu'),H=M.closest('header'),L=[...M.querySelectorAll('a')],
  aqui=!!document.getElementById('planes'),I=aqui?'':'index.html?de=menu',N=document.getElementById('lenguajes')?'':'nosotros.html',
- D={
+ D={llave:'M14.500 6.500a4.500 4.500 0 0 0-6 5.500L3 17.500 6.500 21l5.500-5.500a4.500 4.500 0 0 0 5.500-6L14.500 12 12 9.500z',
  hoja:'M6 3h9l4 4v14H6zM9 12h7M9 16h5',hojas:'M8 3h12v14H8zM8 7H4v14h12v-4M11 7h6M11 11h6',bolsa:'M4 8h16l-1 13H5zM8.500 8a3.500 4 0 0 1 7 0',
  hexa:'M7.500 4h9L21 12l-4.500 8h-9L3 12zM9 12l3-3 3 3-3 3z',mas:'M4 4h10v10H4zM17 13v8M13 17h8',pasos:'M4 19h5v-5h5V9h5V4',no:'M12 3a9 9 0 1 0 .01 0M6 6l12 12',
  gente:'M12 4a4 4 0 1 0 .01 0M4 21c0-9 16-9 16 0',codigo:'M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 4.500l-3 15',ojo:'M2 12c5-9 15-9 20 0-5 9-15 9-20 0M12 9a3 3 0 1 0 .01 0',duda:'M8.500 9C8.500 4.500 15.500 4.500 15.500 9c0 2.800-3.500 2.800-3.500 5.600M12 19h.01'},
  S=[
- {n:3,l:PLANES.map((p,i)=>[p.n,p.para,I+'#plan-'+i,['hoja','hojas','bolsa'][i],p.precio]),pie:'Pago único, sin mensualidad obligatoria.',ir:['Comparar los planes',I+'#planes']},
+ {n:4,l:[...PLANES.map((p,i)=>[p.n,p.para,I+'#plan-'+i,['hoja','hojas','bolsa'][i],p.precio]),['Cambios y mantención','Fotos, videos, arreglos y cuidado después de publicar.',I+'#cuidado','llave','desde '+CUIDADO[0].precio]],pie:'Pago único, sin mensualidad obligatoria.',ir:['Comparar los planes',I+'#planes']},
  {n:4,l:[['Logo para tu empresa','Tres propuestas y una ronda de ajustes.','logos.html#logos','hexa',PRECIO_LOGO.solo],['Logo con tu página','El mismo logo, a menor precio si pides también la web.','logos.html#logos','mas',PRECIO_LOGO.pagina],['Cómo funciona','De la primera reunión a los archivos listos.','logos.html#como','pasos'],['Qué no incluye','Lo que se cotiza aparte, sin sorpresas.','logos.html#aparte','no']],pie:'Lo recibes en PNG, JPG y PDF.',ir:['Pedir un logo',(aqui?"index.html?de=menu":I)+"&logo=1#pedir"]},
  {n:4,f:1,l:[['Páginas web','bb-barber'],['Reservas y ventas','bb-barber-reservas'],['En el celular','studio-erd-celular'],['3D y animación','camaleon']].map(([t,f])=>[t,'','trabajos.html?tipo='+encodeURIComponent(t),f]),pie:'Páginas que ya puedes abrir y recorrer.',ir:['Ver todos los trabajos','trabajos.html']},
  {n:4,l:[['Eliges el plan','Nos cuentas qué hace tu negocio.'],['Envías tu material','Logo, textos, fotos y contacto.'],['Revisas el diseño','Ves la página antes de que salga.'],['La publicamos','En línea, con tu dirección web.']].map(([t,d],i)=>[t,d,I+'#proceso',i+1]),pie:'Antes de empezar te damos una fecha de entrega.',ir:['Ver el proceso',I+'#proceso']},

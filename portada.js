@@ -364,15 +364,18 @@ document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=MARCA);
 $('desde').innerHTML=PLANES.map((p,i)=>`<a href="#plan-${i}"><b>${p.n}</b><span>desde<strong>${p.precio.split(' ')[0]}</strong></span></a>`).join('');
 $('plans').innerHTML=PLANES.map((p,i)=>{const[d,,h]=p.precio.split(' ');return`<article class="plan" id="plan-${i}"><header><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.para}</p></header><div class="box"><span class="pay">Pago único, desde</span><div class="price">${d}</div><small>${h?`hasta ${h} ${MONEDA}, según lo que necesites`:MONEDA}</small></div><ul>${p.li.map(l=>`<li>${l}</li>`).join('')}</ul><footer><p class="no"><b>Se cotiza aparte:</b> ${p.no}</p><a class="btn" href="#pedir" data-p="${i}">Cotizar ${p.n}</a></footer></article>`}).join('');
 if(BORRADOR)$('note').textContent='Borrador: precios y contenido de los planes por confirmar.';
-$('plan').innerHTML=PLANES.map((p,i)=>`<option${i===1?' selected':''}>${p.n}</option>`).join('')+'<option>Solo un logo</option>';
+$('plan').innerHTML=PLANES.map((p,i)=>`<option${i===1?' selected':''}>${p.n}</option>`).join('')+'<option>Solo un logo</option><option>Cambios o mantención</option>';
 $('send').innerHTML=WHATSAPP?'<a class="btn wa" id="go" target="_blank" rel="noopener">Enviar por WhatsApp</a>':'<button class="btn" id="go" type="button">Copiar mensaje</button>';
 const pr=()=>{const p=PLANES[$('plan').selectedIndex];return p&&p.precio?` (${p.precio} ${MONEDA})`:''};
 const solo=()=>$('plan').selectedIndex===PLANES.length;
-const text=()=>{$('junto').hidden=solo();const n=$('nombre').value.trim(),g=$('negocio').value.trim();return `Hola${n?', soy '+n:''}. ${solo()?`Quiero un logo para ${g||'mi empresa'} (${PRECIO_LOGO.solo} ${MONEDA})`:`Quiero una página web${g?' para '+g:''} con el plan ${$('plan').value}${pr()}${$('conlogo').checked?` y también un logo (${PRECIO_LOGO.pagina} ${MONEDA} más)`:''}`}. ¿Me dan más información?`};
+// Pedido de quien ya tiene su página: qué opción y qué situación eligió
+const cuida={op:0,caso:-1},ayudar=()=>$('plan').selectedIndex===PLANES.length+1;
+const textoCuida=(n,g)=>{const o=CUIDADO[cuida.op],c=CASOS[cuida.caso],v=`${o.antes?o.antes+' ':''}${o.precio} ${MONEDA} ${o.cada}`;return `Hola${n?', soy '+n:''}. Ya tengo mi página${g?' de '+g:''} y quiero ${cuida.op?`${o.pide} (${v})${c?`. Necesito ${c[3]}`:''}`:`${c?c[3]:o.pide} (${v})`}. ¿Me dan más información?`};
+const text=()=>{$('junto').hidden=solo()||ayudar();const n=$('nombre').value.trim(),g=$('negocio').value.trim();if(ayudar())return textoCuida(n,g);return `Hola${n?', soy '+n:''}. ${solo()?`Quiero un logo para ${g||'mi empresa'} (${PRECIO_LOGO.solo} ${MONEDA})`:`Quiero una página web${g?' para '+g:''} con el plan ${$('plan').value}${pr()}${$('conlogo').checked?` y también un logo (${PRECIO_LOGO.pagina} ${MONEDA} más)`:''}`}. ¿Me dan más información?`};
 const upd=()=>{const t=text();if(WHATSAPP)$('go').href=wa(t);marcaPlan();if(!pedido.vuela)escribe(t)};
 // Lo que el cliente elige vuela a la boca del camaleón y después aparece en el mensaje
-const pedido={boca:null,bocado:null,abre:0,mastica:0,brinca:0,vuela:0},COLPLAN=[['#ff2768','#ff9f1c'],['#ff2768','#00eeff'],['#a27bff','#00eeff'],['#ffd23f','#1fc98b']],calmo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-$('opc').innerHTML='<span class="mc"></span>'+[...PLANES.map(p=>[p.n,'desde '+p.precio.split(' ')[0]]),['Solo un logo',PRECIO_LOGO.solo]].map(([n,v],i)=>`<button type="button" role="radio" style="--pc:${COLPLAN[i][0]}">${n}<small>${v}</small></button>`).join('');
+const pedido={boca:null,bocado:null,abre:0,mastica:0,brinca:0,vuela:0},COLPLAN=[['#ff2768','#ff9f1c'],['#ff2768','#00eeff'],['#a27bff','#00eeff'],['#ffd23f','#1fc98b'],['#00eeff','#ff2768']],calmo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('opc').innerHTML='<span class="mc"></span>'+[...PLANES.map(p=>[p.n,'desde '+p.precio.split(' ')[0]]),['Solo un logo',PRECIO_LOGO.solo],['Cambios o mantención','desde '+CUIDADO[0].precio]].map(([n,v],i)=>`<button type="button" role="radio" style="--pc:${COLPLAN[i][0]}">${n}<small>${v}</small></button>`).join('');
 const OPC=[...$('opc').querySelectorAll('button')],marcaPlan=()=>{const i=$('plan').selectedIndex,b=OPC[i],s=$('pedir').style;OPC.forEach((o,k)=>{o.setAttribute('aria-checked',k===i);o.tabIndex=k===i?0:-1});s.setProperty('--c1',COLPLAN[i][0]);s.setProperty('--c2',COLPLAN[i][1]);[['x',b.offsetLeft],['y',b.offsetTop],['w',b.offsetWidth],['h',b.offsetHeight]].forEach(([k,v])=>$('opc').firstChild.style.setProperty('--'+k,v+'px'))};
 new ResizeObserver(()=>marcaPlan()).observe($('opc'));
 let dicho='',tecla=0,calla=0;
@@ -407,6 +410,13 @@ $('duda-ok').addEventListener('click',async()=>{const d=$('duda').value.trim();i
  try{await navigator.clipboard.writeText(t);$('duda-ok').textContent='Pregunta copiada'}catch{$('duda').select();$('duda-ok').textContent='Selecciónala y cópiala'}setTimeout(()=>$('duda-ok').textContent='Copiar pregunta',2500)});
 ['plans','rubros'].forEach(q=>$(q).addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){$('plan').selectedIndex=+a.dataset.p;$('plan').dispatchEvent(new Event('input',{bubbles:true}))}}));
 {const n=new URLSearchParams(location.search).get('plan');if(/^\d$/.test(n)&&PLANES[n]){$('plan').selectedIndex=+n;$('plan').dispatchEvent(new Event('input',{bubbles:true}))}}
+/* ===== Ayuda después de publicar ===== */
+{const C=$('casos'),R=$('cuida');C.innerHTML=CASOS.map(([t])=>`<button type="button" aria-pressed="false">${t}</button>`).join('');
+ R.innerHTML=CUIDADO.map((o,i)=>`<article class="cu" style="--c:${['#ff2768','#00eeff','#fff'][i]}"><h3>${o.n}</h3><p class="cu-p">${o.antes?`<span>${o.antes}</span> `:''}<strong>${o.precio}</strong> <span>${o.cada}</span></p><ul>${o.li.map(l=>`<li>${l}</li>`).join('')}</ul><a class="btn" href="#pedir" data-o="${i}">${i?'Pedir mantención':'Pedir un cambio'}</a></article>`).join('');
+ $('note-c').textContent='La mantención es opcional: tu página sigue en línea aunque no la contrates.'+(BORRADOR?' Borrador: precios por confirmar.':'');
+ const B=[...C.children],A=[...R.children],ve=i=>{cuida.caso=i;B.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const o=CUIDADO[CASOS[i][2]],s=document.createElement('span');s.textContent=`Te sirve: ${o.n}, ${o.antes?o.antes+' ':''}${o.precio} ${o.cada}`;$('resp').replaceChildren(CASOS[i][1],s);A.forEach((a,k)=>a.classList.toggle('es',k===CASOS[i][2]))};
+ B.forEach((b,i)=>b.addEventListener('click',()=>ve(i)));ve(0);
+ R.addEventListener('click',e=>{const a=e.target.closest('[data-o]');if(!a)return;cuida.op=+a.dataset.o;$('plan').selectedIndex=PLANES.length+1;upd()})}
 /* ===== Logos: la información está en logos.html ===== */
 document.querySelectorAll('[data-lp]').forEach(e=>e.textContent=PRECIO_LOGO[e.dataset.lp]);
 if(new URLSearchParams(location.search).get('logo')){$('plan').selectedIndex=PLANES.length;upd()}
@@ -524,6 +534,4 @@ if(!WHATSAPP)$('go').addEventListener('click',async()=>{try{await navigator.clip
 // Títulos que suben al entrar en pantalla y ejemplos que se recorren solos al bajar
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const intro=()=>document.getElementById('intro'),o=new IntersectionObserver(q=>q.forEach(({isIntersecting:v,target:t})=>{if(!v)return;o.unobserve(t);if(t.animate&&!intro())t.animate([{clipPath:'inset(0 -5% 100% -5%)',transform:'translateY(45%)'},{clipPath:'inset(-10% -5% -20% -5%)',transform:'none'}],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'})}));
- document.querySelectorAll('.band>h2,.sub,#pedir h2,.pie-a p').forEach(e=>o.observe(e));
- const V=[...document.querySelectorAll('.vis')],mide=()=>V.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)e.style.setProperty('--v',Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(innerHeight*1.1))).toFixed(3))});
- addEventListener('scroll',mide,{passive:true});mide()}
+ document.querySelectorAll('.band>h2,.sub,#pedir h2,.pie-a p').forEach(e=>o.observe(e));}

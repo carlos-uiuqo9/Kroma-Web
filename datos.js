@@ -18,3 +18,18 @@ const PLANES=[
  {n:'Avanzado',tag:'Ventas y reservas',precio:'$399.990 – $599.990',para:'Para negocios que quieren vender o agendar clientes desde su página.',
   li:['Todo lo del Intermedio.','Tienda con catálogo, carrito y pagos en línea.','Reservas o citas desde la página.','Panel para editar tu contenido y ver tus visitas.'],
   no:'modelar tus productos en 3D, conexión con inventario, facturación u otros sistemas.'}];
+// Ayuda después de publicar: cambios sueltos y mantención mensual
+const CUIDADO=[
+ {n:'Cambio suelto',antes:'desde',precio:'$9.990',cada:'por vez',pide:'pedir un cambio',
+  li:['Fotos, videos, textos o precios.','Te decimos el valor antes de hacerlo.','Sin compromiso mensual.']},
+ {n:'Mantención',antes:'',precio:'$14.990',cada:'al mes',pide:'la mantención mensual',
+  li:['Hasta 2 cambios chicos cada mes.','Una copia de respaldo al mes.','Aviso si tu página se cae.']},
+ {n:'Mantención y monitoreo',antes:'',precio:'$29.990',cada:'al mes',pide:'la mantención con monitoreo',
+  li:['Hasta 5 cambios chicos cada mes.','Una copia de respaldo por semana y aviso de caídas.','Revisión de seguridad cada mes, con un informe corto.','Si alguien se mete, recuperamos la página desde el respaldo.']}];
+// Situaciones que elige el cliente: botón, respuesta, opción sugerida (0, 1 o 2) y cómo sale en el mensaje
+const CASOS=[
+ ['Agregar fotos','Nos mandas las fotos, las dejamos con el peso justo y las ponemos donde quieras.',0,'agregar fotos'],
+ ['Subir un video','Nos mandas el archivo o el enlace y lo ubicamos en tu página sin que la haga lenta.',0,'subir un video'],
+ ['Cambiar textos o precios','Nos escribes qué dice hoy y qué debe decir. Si cambias algo todos los meses, te conviene la mantención.',1,'cambiar textos o precios'],
+ ['Algo dejó de funcionar','Revisamos qué pasó, te contamos cuánto cuesta y lo arreglamos.',0,'revisar algo que dejó de funcionar'],
+ ['Alguien se metió','Cerramos la entrada, cambiamos las claves contigo y recuperamos la página desde el respaldo que exista.',2,'recuperar mi página porque alguien se metió']];
